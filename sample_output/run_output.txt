@@ -1,0 +1,45 @@
+
+=== 01_bronze_ingest.py ===
+Bronze run 20261125T175602166906Z: 114 files, 161,528 resources -> data/bronze/fhir_resources/run_20261125T175602166906Z.parquet
+  Patient           112
+  Encounter       7,548
+  Condition       4,017
+  Observation    60,184
+
+=== 02_silver_transform.py ===
+Note: FHIR_HASH_SALT is not set, using the default development salt.
+Silver patients           112 rows -> data/silver/patients.parquet
+Silver encounters       7,548 rows -> data/silver/encounters.parquet
+Silver conditions       4,017 rows -> data/silver/conditions.parquet
+Silver observations    85,806 rows -> data/silver/observations.parquet
+Rows whose subject did not match a Patient: 0
+Observation rows with no LOINC coding (kept in Silver, excluded from Gold labs): 0
+
+=== 03_gold_and_checks.py ===
+Quality gates
+  PASS  Silver rows with a NULL patient_key: 0
+  PASS  duplicate patient_key in dim_patient: 0
+  PASS  duplicate encounter_key in fact_encounters: 0
+  PASS  lab rows whose patient is missing from dim_patient: 0
+  PASS  lab rows whose encounter is missing from fact_encounters: 0
+  PASS  lab rows missing a LOINC code: 0
+  PASS  encounters that end before they start: 0
+  PASS  negative ages at observation: 0
+  PASS  readmission rows with no index encounter: 0
+Gold dim_patient                 112 rows -> data/gold/dim_patient.parquet and .csv
+Gold fact_encounters           7,548 rows -> data/gold/fact_encounters.parquet and .csv
+Gold fact_lab_observations    53,385 rows -> data/gold/fact_lab_observations.parquet and .csv
+Gold gold_readmission_30d        160 rows -> data/gold/gold_readmission_30d.parquet and .csv
+
+30-day readmission: 14 of 160 eligible inpatient stays (8.8%), 48 patients
+
+Preview of gold_readmission_30d:
+   patient      admit  age   los  prior_ip  dx  days_to_next_admit  readmitted_30d
+d49b23deb8 1995-08-06   52  6.56         2   4               30.00            True
+d49b23deb8 1995-10-21   53  3.22         4   4               29.33            True
+d49b23deb8 1996-02-14   53  4.47         7   4               28.88            True
+d49b23deb8 1996-04-25   53 24.07         8   4               28.04            True
+d49b23deb8 1996-07-27   53  3.42         9   4               28.79            True
+d49b23deb8 1996-11-10   54  3.32         9   4               28.25            True
+ad82fbbede 2011-03-05   54 14.65         0   9                8.74            True
+f767b0a089 2011-03-11   76  6.41         8  11               29.21            True
