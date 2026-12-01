@@ -5,7 +5,15 @@ profile: fhir_lakehouse
 model-paths: ["models"]
 test-paths: ["tests"]
 
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
 models:
   fhir_lakehouse:
-    gold:
-      +materialized: table
+    +materialized: table  # tables, not views: views would keep the relative ../data path
+
+seeds:
+  fhir_lakehouse:
+    planned_readmission_codes:
+      +column_types:
+        code: varchar

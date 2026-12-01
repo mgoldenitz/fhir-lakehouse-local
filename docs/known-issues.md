@@ -12,9 +12,17 @@ The README says 10 gates. The 10th gate ("readmission table is empty") prints a 
 
 ## Readmission measure
 
-Patient d49b23deb8 has 6 readmissions about 28 to 30 days apart, and patient f767b0a089 has 4. These are likely planned treatment visits. The measure does not exclude them yet.
+Fixed in dbt only (see docs/decisions.md): the planned chemotherapy visits of d49b23deb8 and f767b0a089 are now planned (rule a1), and the 0.2-day readmission of f4734829c4 is now merged as a transfer (rule b). 03_gold_and_checks.py still has the old logic.
 
-One readmission came 0.2 days after discharge. This is likely a same-day transfer. The measure does not exclude it yet.
+Synthea has no discharge disposition, so the time gap is the only transfer signal. A real readmission less than 24 hours after discharge is merged into the index stay.
+
+The planned-readmission codes fit only this Synthea lung cancer module. Other planned care is not in the seed.
+
+The final rate is 1 readmission in 145 stays. This has no statistical weight.
+
+The regression tests find patients by the first 10 characters of patient_key. These keys depend on FHIR_HASH_SALT. If the salt changes, update the tests.
+
+The dbt macro pkey puts the salt into the compiled SQL under dbt/target. That folder is in .gitignore.
 
 ## dbt
 
