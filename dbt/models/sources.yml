@@ -1,0 +1,23 @@
+version: 2
+
+# Silver Parquet written by 02_silver_transform.py.
+sources:
+  - name: silver
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('FHIR_DATA_DIR') }}/silver/{name}.parquet')"
+    tables:
+      - name: patients
+      # Python gate: "Silver rows with a NULL patient_key"
+      - name: encounters
+        columns:
+          - name: patient_key
+            data_tests: [not_null]
+      - name: conditions
+        columns:
+          - name: patient_key
+            data_tests: [not_null]
+      - name: observations
+        columns:
+          - name: patient_key
+            data_tests: [not_null]

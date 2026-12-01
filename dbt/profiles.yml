@@ -1,0 +1,10 @@
+# No secrets here. The DuckDB file lives in FHIR_DATA_DIR, outside the repo.
+fhir_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('FHIR_DATA_DIR') }}/dbt/fhir_lakehouse.duckdb"
+      threads: 1
+      settings:
+        TimeZone: UTC  # same as common.connect()

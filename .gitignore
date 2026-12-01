@@ -1,9 +1,9 @@
 # Data (lives in FHIR_DATA_DIR, C:\data\fhir-lakehouse-local)
 data/
-raw_fhir/
-bronze/
-silver/
-gold/
+/raw_fhir/
+/bronze/
+/silver/
+/gold/
 *.duckdb
 *.duckdb.wal
 *.parquet
@@ -31,3 +31,4 @@ desktop.ini
 target/
 dbt_packages/
 logs/
+.user.yml

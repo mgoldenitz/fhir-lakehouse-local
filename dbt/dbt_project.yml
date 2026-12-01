@@ -1,0 +1,11 @@
+name: fhir_lakehouse
+version: "1.0.0"
+profile: fhir_lakehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  fhir_lakehouse:
+    gold:
+      +materialized: table
