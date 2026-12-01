@@ -1,0 +1,113 @@
+patient_key,gender,birth_date_shifted,state,race,ethnicity,is_deceased
+ea0190b8339645068b54ae20719915d505a32cff98bb78159d3803a934b323f4,female,1999-05-21,MA,White,Not Hispanic or Latino,false
+4d62c67f2dbba319a07d60e7814379941deda10d5889cb21fef8b7354b95e173,female,1990-03-12,MA,White,Not Hispanic or Latino,false
+a156b1f4e45b0d4536edc2365dc2527324170606e6c548562b46a10540f454e8,male,1967-09-11,MA,White,Not Hispanic or Latino,false
+f767b0a089cf90dbe68b0634689b7941309c368423b36e702bce9da75aabb579,female,1935-02-14,MA,White,Not Hispanic or Latino,true
+2f1d9c01de1dd850f22d0bf41b12f9c5c74f77007898a3f5f99250e746e980bb,male,1968-11-13,MA,White,Not Hispanic or Latino,false
+ba75edebe0f042a04a342e3e5d868c6514a9530e92126891490b7cfbe0fa77b8,male,1961-09-16,MA,White,Not Hispanic or Latino,false
+04270b90446929110683388cac4908b7b65f1a27a33155c354a3d66e627d0991,male,1962-05-05,MA,White,Not Hispanic or Latino,true
+ceb827ea7b69c42e73ef33d52e87e3cba1dd74dfeb030904f792605c7a23b668,female,2022-09-27,MA,White,Not Hispanic or Latino,false
+0a27f7a29d3124b03272aff5d9725b5342a71ac4ff36434198549cd356366964,male,1975-01-26,MA,White,Hispanic or Latino,false
+3c3cd927a583c9849ebdf4e5939e961533a242a33ebe5e1cb1a1890022dd4a7b,male,1971-10-30,MA,White,Not Hispanic or Latino,false
+bff8be84b734fc2797dcbb48be223c782116d54d445d4323c567e6135ecece13,male,2016-08-13,MA,White,Not Hispanic or Latino,false
+164ecdeb2fc8eab354b11a855332fc58d395c352c3a2eeff6c8aa50a5748d971,female,1998-04-26,MA,White,Not Hispanic or Latino,false
+632a2c9e1d34efee4a165f87548aae1c73207682077fdad6f2856685db1bea49,male,1966-02-16,MA,White,Not Hispanic or Latino,false
+47ee251cc69cf24c8131848fb1779f0cb1c256d06499337099a86c8142aa218b,female,1996-02-11,MA,White,Not Hispanic or Latino,false
+5a039b10a57fdf6e79b14f08f2f7ccbf22cc537596001775fbab344dc0516d0d,male,1966-11-16,MA,White,Not Hispanic or Latino,false
+408d4f1f1eadc981b0438e96fd30f4d22155a80a087505e604408feeb508ab65,male,1980-02-18,MA,White,Not Hispanic or Latino,false
+4c7defbf1d3566afb9c9e8eb4482a8d9235024ca5c5d62c6228e0a81f046e780,male,1970-12-31,MA,White,Hispanic or Latino,false
+b34f8aeea87c5f7970d8b58651e892f67866236283bb0047e2b174fac6b08f3b,female,1969-10-21,MA,Black or African American,Not Hispanic or Latino,false
+fe7e9d018e78150d20ab4cf3bd1a79295f1a2aaeca47b22873f887146cd32b13,male,1973-05-04,MA,White,Not Hispanic or Latino,false
+23d62cef1c5ef2fd49060e6711ffe8dcb4044693886c8dd57565006df256773b,female,2014-02-03,MA,White,Not Hispanic or Latino,false
+ec4229a1d5de387950187b6c2df0c4a6b31ecf223193e6995dfcf25d4af2fbf9,male,1958-09-05,MA,White,Not Hispanic or Latino,false
+fc32283ae8468c2377e96750dbd214b40e74db6b158722f327b6eece7644fab1,female,2005-03-20,MA,White,Not Hispanic or Latino,false
+9eaa58440d539e6f588e57775a7e8f805e4c73f1a3c3d21e80f7a8bfd1e59ff8,male,1967-10-23,MA,White,Not Hispanic or Latino,true
+ce13429ac207d6e2af9436e6892983501de42fd36ae45afcc28e5c7b2e5458ed,female,1949-03-30,MA,White,Not Hispanic or Latino,true
+0fa9c56e42442e88d43ee64c15d25753ba63d56f23a2e7b8ef34abb6d0f39be1,male,1956-05-08,MA,White,Not Hispanic or Latino,false
+8151fe6161ae42ab32effaa4bed55109024e08549b8b7912cbf41ffb48c02e98,male,2014-05-25,MA,Asian,Not Hispanic or Latino,false
+ff694b04cc8a55a9b0924282de30ef93616a9eb8e1e783d6476348712fc99c5e,female,1935-03-14,MA,White,Not Hispanic or Latino,false
+4533058d3ecd2ee35b36f5b168849ba20053fc72b3be158b7d084861a944391e,female,1949-02-20,MA,White,Not Hispanic or Latino,true
+3b582c0246ae89b7ca8e63952f61a2b9f5b7f4fec4026d286e07683d998828a6,male,1957-01-17,MA,White,Not Hispanic or Latino,false
+a9df3aac955cdc06edcac7939e3e878f4b2259bd57b5f1bfcefd2c86566fe175,male,1994-09-05,MA,White,Hispanic or Latino,false
+ad19fc2b42e3bfab3bdf3ef80730a3999884238595378aa5cdbf54aadecd2027,female,1973-09-20,MA,White,Not Hispanic or Latino,false
+cea89d557dbdbf0057cefd9a15ea1f8a44b1390d00bba359b217d416185bcc02,female,1994-09-20,MA,Black or African American,Not Hispanic or Latino,false
+c49bf7e9a0ef7a411a7812a174bc2c45f394e0e24e4a85124c18bc86fefca51a,male,2006-04-30,MA,White,Not Hispanic or Latino,false
+0eac625790ed96d0b44b1d5873d46e04c116d0592190e5b89a1f38dca944be8f,female,2015-02-02,MA,Black or African American,Not Hispanic or Latino,false
+1bac90e7f33eec21cce885c6cd46f0f14686dbc6667f45af3c6b1bb27ebe120c,male,1973-12-03,MA,White,Not Hispanic or Latino,false
+c74733683cdae2128268fc9b56f231e5733e0ea0b18750130ea3821b06bfc9cf,male,2003-09-23,MA,White,Not Hispanic or Latino,false
+105086a7c9da27a302499ff450202a8c2f99b231dfcc03c10cb37e3fcbe3aba2,female,2017-04-13,MA,Black or African American,Hispanic or Latino,false
+ffb2ac59d9124fdc3e04037ab649a3b70cc7256fe44e0f4da798578378d65aac,female,2001-11-12,MA,White,Not Hispanic or Latino,false
+07a1022a01a42ae7c80a005ca183cec64b95cb1bebdbf8aba9cb3ab15155e932,female,1955-09-07,MA,Asian,Not Hispanic or Latino,false
+895ca85e799081c1cedbb7faeb351fd56a6919619c0a81928f1c82af11f9c103,female,1994-04-12,MA,Black or African American,Not Hispanic or Latino,false
+e37a7b16cb735ac4dfe40db7441d82eb5b0e3f1e6462183b6898d14081eb23f8,male,1986-12-21,MA,White,Hispanic or Latino,false
+cd628a674384f150b5a978b08710124f4c583bb2d9bbc91afbf7c1d9edfba1fe,male,2008-11-30,MA,Asian,Hispanic or Latino,false
+3ef0533a133620bd926bac2d9b39d920a1ec137599625cfc9dd6c4cd82f52981,male,1946-03-04,MA,White,Not Hispanic or Latino,false
+e94e8817796cdea373a19a515b831f8e2427a02e7067034c3ec090b7bea128d2,male,1966-04-17,MA,White,Not Hispanic or Latino,false
+8f557b91e86682ecb327a5504e0340445e2f8aa45dd1ca1bc4cf954e9d168ca5,female,1949-03-29,MA,White,Not Hispanic or Latino,true
+4c46265aa93fc918edf1cc3a3e0a0ffaf4d9d011d93375a30120d9d72cbd424e,female,2003-07-27,MA,White,Not Hispanic or Latino,false
+1ff2f7e66bec9c9aa9d6a6bc8643c9fcabcc27814724d95985effd81e5737c02,male,1962-08-08,MA,White,Not Hispanic or Latino,false
+b00f400e089928a416cc0c86cbd7fac9fae72e62ed7dc8828525705eb391938f,male,1964-09-24,MA,White,Not Hispanic or Latino,false
+e088ba94e45694837e2fd9570a16733d9e15b59508851c5baf5a38aa1818f48d,female,1949-03-23,MA,White,Not Hispanic or Latino,false
+0aad2da0dcdeb052f9abfa08b179234d74a6082fba499b837ff5e1678f787e5f,male,2005-08-17,MA,White,Not Hispanic or Latino,false
+c0843bb1cfc88b6c43119b4cf3fcdce8efdab3fd1739a2bda78cf6bf458ed01d,male,1995-02-21,MA,White,Not Hispanic or Latino,false
+0e7935761851419198314115e7c644def81d67b4e0546251dfa9826a9fafcaf9,male,2020-11-06,MA,White,Not Hispanic or Latino,false
+3d81554767bcf0d628acba8eaeb428106f8a7d52a398be8bee34f7abb7355324,male,1971-03-18,MA,White,Not Hispanic or Latino,false
+3467119b198e8d8ca35a0675d4230dd247bceb11b37cd6891b91cba371abd926,male,2024-09-05,MA,White,Not Hispanic or Latino,false
+52cfcae6efebb9f15b5fdbcb1aef0cc429156f9ee5d3e9f5772c00c31b151f67,male,1994-02-26,MA,White,Not Hispanic or Latino,false
+c82b9dd8607a2b2b4db4bad69ecba8cfe55b2161fb96c6ec4e7fb76d3ee07c95,male,1990-02-06,MA,White,Not Hispanic or Latino,false
+570c0270c14ed21c1271014ffadbe24968abe24bf29df47a56ba300950536d4c,male,1995-04-16,MA,White,Not Hispanic or Latino,false
+00c37a4c1c4084f24c9266ccbbd4c9c20f582d5af439305480f8aec39a974ac0,male,1942-08-04,MA,White,Hispanic or Latino,true
+47189e0966f40a9587dc4711fed5a243194bf5493a6dac979d0d82435222e2b8,male,1966-03-29,MA,Asian,Not Hispanic or Latino,false
+012ad0535aff6f5bde1622088169135905b416179feb9c1b131be00ab98b6c20,male,1967-08-02,MA,White,Not Hispanic or Latino,false
+64ead99dd7683c4ecbae89cfdb640d13b7035e2a5a932ab0e7eabedd3b293dc9,female,2004-08-13,MA,White,Not Hispanic or Latino,false
+ebbd8be829a03398e022d7407f54f3ed56e075c1db198b122ca4cb3fb1f94a90,female,2006-06-28,MA,Asian,Hispanic or Latino,false
+c7c35981c8b9ebc8ed1ee79ac148846aa8cb185fa9bc2ed2e048b8ed322602e5,female,1944-09-03,MA,White,Not Hispanic or Latino,false
+056bade53a0fb9796d723c0d1b1ae4aaea32a98e931e489b503a12fa49d0c3ae,female,2002-09-08,MA,Black or African American,Not Hispanic or Latino,false
+63ab9c4603fb3a827a5f9253bb4ee932defb44cd9d913c5d23f6b40cf841d6ea,male,2010-04-12,MA,White,Not Hispanic or Latino,false
+6d18e5a8819d9d55c5c4a8f3231a41fd7fba0c094bd0d4359a5707fb8affd5b0,male,2020-02-08,MA,Black or African American,Not Hispanic or Latino,false
+210809df646291733f74f6a064d9eecd2c57dc9e33c34b0b446f0fa391db05a7,female,1971-10-08,MA,Black or African American,Not Hispanic or Latino,false
+aaab570cecd1574ca46402010817f1512614012d0032ce10667a811f15333c22,male,1965-11-23,MA,White,Hispanic or Latino,false
+6bf937d1260bfd67efd300d456311bba7260826aa298ff6034d63a9b6fd034dc,female,1994-01-10,MA,White,Not Hispanic or Latino,false
+03f4bd9cf8676d15830951acea5bcf68d9c4c5117d2f644c2279cdea534dadae,male,2017-05-16,MA,Asian,Not Hispanic or Latino,false
+ec92315c240328e4bb16331e1185bf55ec1aaff22d340fd2607016de48ec58c4,female,2016-03-31,MA,White,Not Hispanic or Latino,false
+d49b23deb867ee35c85b214cff47659012bd0d276b4d94528754b4a984a2c031,male,1942-09-04,MA,White,Hispanic or Latino,true
+b05199c3bee602db1eb8efa3b90b11d252c50626bdd6213bcd65bf475a009c77,female,1995-11-17,MA,Asian,Not Hispanic or Latino,false
+32d7194ffc7971ca8ec8325fb4dbba400d6085ce7cf6a067c2819c4bf49de803,male,1962-10-10,MA,White,Not Hispanic or Latino,false
+84631ff0ff053edf5baa0749cd3464d0179b491667b9986a3f343b13e0bf7990,female,1962-02-05,MA,White,Not Hispanic or Latino,false
+e61dcef5b390fb6a9e814c5f75968d0bc0cfaa0b5344ecc639721b37ec14bca7,female,2006-10-26,MA,White,Not Hispanic or Latino,false
+ed94588568761a995ff3a043ad3e92b62f64105c38da766474c77ac5cef49918,female,2011-09-10,MA,White,Not Hispanic or Latino,false
+7bf9231d3cb0cd022c51ebbd00b3146ab36da734091bac5fc43eaaa37bc671bc,male,1967-10-14,MA,White,Not Hispanic or Latino,false
+b6364e5ed4177f26a34f55d336f753ac247d6bddb38b84c84228d05ae98ec59e,female,2020-04-06,MA,Asian,Not Hispanic or Latino,false
+e84d4918e2f4c26c007a33eafebafe2a8d21064a27cffbfc4b5db047f8a787dc,female,2004-07-06,MA,White,Not Hispanic or Latino,false
+ac7c41d2ad9b6e4c199e7bf7d246aa8b7401e531670c3292565ed6a9085eee8f,male,1969-08-06,MA,White,Not Hispanic or Latino,false
+1b355e8573212d905f5697ac62db4c5ab2e42ac685dfcde2e6938f95107a317e,male,1967-04-25,MA,White,Not Hispanic or Latino,false
+d5c96f6133983fadff274a745b7f863f601f5bf34dd74f78042123c5c0ae3f7e,male,1968-06-18,MA,White,Not Hispanic or Latino,false
+2bb8191d41ff28b7e0e7cbcd733afa0a5666654575bc7d9df20f101f86cb56ab,male,1962-03-05,MA,White,Not Hispanic or Latino,true
+52b4fb79368b086b66129839cd92b4dd379e45d63e4f1f8371e75994c4b0fc50,male,1942-09-04,MA,White,Hispanic or Latino,false
+f4734829c4aaf915d9d92f125694471f8fb1a66b520d2423a7d1e3251200ab3f,male,1968-07-17,MA,White,Not Hispanic or Latino,false
+cf8e90892705c02f2d62955088da5eb5e234ce6c29216f71028e3ed3fe9afb5a,male,1943-01-20,MA,Black or African American,Not Hispanic or Latino,false
+ad82fbbede06c3ea7acac4ac499509e3aac2051fde34781112992cce2da1daef,male,1956-06-17,MA,White,Not Hispanic or Latino,true
+b88523fc5c9bf034ad12b54221ff31a66fd3ff2a276386c08d52c1a8dc2193c7,female,1994-04-26,MA,White,Not Hispanic or Latino,false
+ff1be88de49ba6189dae37785cd8e09aa483e3a10b9b07e3d154d5bf377028a6,female,1981-09-27,MA,White,Not Hispanic or Latino,false
+5ed1ca81c1c0038ca75af5d001d2dbbfb0f2c097f2c29c735aec8bf955d42ef3,male,1942-09-16,MA,White,Hispanic or Latino,true
+45f4f8e362c5a026018d4976ec62b0661e3550b12711896a6cf98d2b2e6de5ba,female,2004-11-26,MA,White,Not Hispanic or Latino,false
+eae3bfffb51bca7f2ac571d6b4bd1be3d0c3acea3c762f108d3a633d94d8f489,male,1959-08-14,MA,White,Not Hispanic or Latino,false
+5ab5b4f150bc24d2af71ee30c346fd4dfaa5eec2577cf7ca3130f9043daee16b,male,1964-10-13,MA,White,Not Hispanic or Latino,true
+ad9e145bae8de08734200b3fe9fb60f7621f14b55908dd50bc0f06b20b59f678,female,1964-07-29,MA,White,Not Hispanic or Latino,false
+6a0bc6aafbda1c16c8fdd39e065bac3ee16303ba3da729b950659161d40088de,male,1962-03-22,MA,White,Not Hispanic or Latino,false
+4d11e9600ba886a5c1b28469f5d46df82080ec3cd602134d58f6bd3043726484,female,1983-10-03,MA,White,Not Hispanic or Latino,false
+f13204ebfe4fcc21793e1dade9f044726b79fe1beba92e4273be7151df984bea,male,2008-05-12,MA,White,Not Hispanic or Latino,false
+bf46aba474da69cb0c0166df76abc3a43c438324e2f2eae22dafce50f100125a,male,2008-07-06,MA,Asian,Not Hispanic or Latino,false
+ce57021cb25e2a0da5a121a953997753fdb424ed983ecadc0fe6171426fd0f83,male,1961-08-19,MA,White,Hispanic or Latino,false
+4c80f322517ef7226d88d0e2aabc5f7b47f2061e2daac646b8a8c2fa76f5990f,male,2024-04-28,MA,Asian,Hispanic or Latino,false
+68f0dd967d1d1ab20d7931eac361fef6a8dc022214b96e49cf99199bd5854e74,male,1997-01-26,MA,White,Not Hispanic or Latino,false
+1296eb27e8cdeac85f6d0996799ccd8acc2a96bb5b35c33c291c4bcd32a18f09,male,1978-12-07,MA,White,Not Hispanic or Latino,false
+7562846e43aabc9c98e965c87f330a806e8f53f43961f1b8c179995924de308f,male,2001-06-01,MA,White,Not Hispanic or Latino,false
+2af715fd2f00278454058b37c51ed11c32df67d0bbab988e37be4cd7bbc47d86,male,1973-05-02,MA,White,Not Hispanic or Latino,false
+1996566f56f25104925dd1e0d3045a34ba493294d10e0f3238288e23f28c41cb,female,2001-10-04,MA,White,Hispanic or Latino,false
+c8db9ca5248ae0097fa0aa51c8dcb75333137882951ef760d48680d948bbc7dc,male,1962-04-09,MA,White,Not Hispanic or Latino,false
+aa6ecea8852148b9bff7e02435fbc5cc774a5492c0b7aba40f648365637a5fab,female,2024-01-05,MA,White,Not Hispanic or Latino,false
+2ca4e152d4bae0cd2aec1b835e561fc499acaa55271340a3b5c01d43fef361a6,male,1987-05-19,MA,White,Not Hispanic or Latino,false
+b7cdd178655083c2b7a8e01062a9d927031189306fc86f020aa3c81bd3a5f7b8,female,1988-02-11,MA,White,Not Hispanic or Latino,false
+8611df2c4e83bf13594d8fbd81a176365f0a8a5597539d039c0e3f46680661f1,female,1974-01-20,MA,White,Not Hispanic or Latino,false
+695863e0a6a6a547cccf658c814267d42b5c8666bdf9168cccf4041bddc0884d,female,1985-05-30,MA,White,Not Hispanic or Latino,false

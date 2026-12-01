@@ -1,0 +1,33 @@
+# Data (lives in FHIR_DATA_DIR, C:\data\fhir-lakehouse-local)
+data/
+raw_fhir/
+bronze/
+silver/
+gold/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.ndjson
+run_output.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# dbt
+target/
+dbt_packages/
+logs/
