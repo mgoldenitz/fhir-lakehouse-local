@@ -15,3 +15,11 @@ The README says 10 gates. The 10th gate ("readmission table is empty") prints a 
 Patient d49b23deb8 has 6 readmissions about 28 to 30 days apart, and patient f767b0a089 has 4. These are likely planned treatment visits. The measure does not exclude them yet.
 
 One readmission came 0.2 days after discharge. This is likely a same-day transfer. The measure does not exclude it yet.
+
+## dbt
+
+In dbt build, a failed test stops only the downstream models. The table that failed the test is already built. The Python pipeline is different: when a gate fails, it writes no Gold files.
+
+sources.yml finds the Silver files through config: meta: external_location. Check this setting again when you move to dbt v2.
+
+When FHIR_DATA_DIR is not set, dbt uses ../data. This path is relative to the folder where dbt runs, so run dbt from the dbt folder. common.py does not have this limit.
