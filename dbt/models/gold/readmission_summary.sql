@@ -2,7 +2,7 @@
 -- "original" repeats the pre-rule logic on single IMP encounters, so the effect of each rule stays visible.
 WITH imp AS (
     SELECT e.patient_key, e.start_ts, e.end_ts, p.deceased_ts_shifted, p.followup_end_ts_shifted
-    FROM {{ source('silver', 'encounters') }} e JOIN {{ source('silver', 'patients') }} p USING (patient_key)
+    FROM {{ ref('stg_encounters') }} e JOIN {{ ref('stg_patients') }} p USING (patient_key)
     WHERE e.class_code = 'IMP' AND e.end_ts IS NOT NULL
 ),
 original AS (

@@ -12,9 +12,17 @@ Dates are Toronto time.
 
 2026-11-30: A baseline run matched the expected numbers: 161,528 Bronze resources, 14 of 160 stays readmitted (8.8%), 48 patients, and 9 PASS lines with no FAIL.
 
+2026-11-30: The project is in a private GitHub repository. Work is on the branch dbt-port.
+
+2026-11-30: dbt-duckdb builds Gold from Silver and replaces the Python quality gates with dbt tests.
+
+2026-11-30: Rule b (transfer merge) and rule a1 (planned chemotherapy readmissions) are in dbt. readmission_summary: 14 of 160 (8.8%), then 10 of 145 (6.9%), then 1 of 145 (0.7%), with 48 patients.
+
+2026-12-01: Key tests on every new model. The regression tests find patients by Synthea id, so they pass with any salt.
+
+2026-12-01: Silver is in dbt. The dbt staging models matched the Python Silver with 0 differing rows. The Python Silver and Gold scripts moved to legacy/. run_all.py runs Bronze ingest and then dbt build: 49 PASS (1 seed, 15 models, 33 tests).
+
 ## Next steps, in order
 
-1. Push to a private GitHub repository.
-2. Set up dbt-duckdb.
-3. Exclude planned readmissions.
-4. Exclude same-day transfers.
+1. Update README.md for the dbt pipeline and the legacy/ folder.
+2. Merge dbt-port into main, after review.

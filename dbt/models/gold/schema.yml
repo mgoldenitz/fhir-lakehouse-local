@@ -1,6 +1,6 @@
 version: 2
 
-# Each test names the Python gate in 03_gold_and_checks.py that it replaces.
+# Each test names the Python gate in legacy/03_gold_and_checks.py that it replaces.
 # not_null is paired with relationships because the Python ANTI JOIN also fails NULL keys.
 models:
   - name: dim_patient

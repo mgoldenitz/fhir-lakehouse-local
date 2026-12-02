@@ -27,3 +27,19 @@ models:
     columns:
       - name: encounter_key
         data_tests: [unique, not_null]
+
+  # Python gate: "Silver rows with a NULL patient_key". Moved here from the old silver source.
+  - name: stg_encounters
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+
+  - name: stg_conditions
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+
+  - name: stg_observations
+    columns:
+      - name: patient_key
+        data_tests: [not_null]

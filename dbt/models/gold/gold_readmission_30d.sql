@@ -1,4 +1,4 @@
--- Started as gold_readmission_30d in 03_gold_and_checks.py. Since the readmission rules (docs/decisions.md):
+-- Started as gold_readmission_30d in legacy/03_gold_and_checks.py. Since the readmission rules (docs/decisions.md):
 -- index stays come from int_inpatient_stays (rule b), and readmitted_30d is unplanned only (rule a1).
 -- SNOMED CT codes Synthea uses for common chronic conditions.
 {%- set comorbidities = {
@@ -11,10 +11,10 @@
 } %}
 {%- set readmit_window_days = 30 %}
 
-WITH s_encounters AS (SELECT * FROM {{ source('silver', 'encounters') }}),
-s_patients AS (SELECT * FROM {{ source('silver', 'patients') }}),
-s_conditions AS (SELECT * FROM {{ source('silver', 'conditions') }}),
-s_observations AS (SELECT * FROM {{ source('silver', 'observations') }}),
+WITH s_encounters AS (SELECT * FROM {{ ref('stg_encounters') }}),
+s_patients AS (SELECT * FROM {{ ref('stg_patients') }}),
+s_conditions AS (SELECT * FROM {{ ref('stg_conditions') }}),
+s_observations AS (SELECT * FROM {{ ref('stg_observations') }}),
 stays AS (SELECT * FROM {{ ref('int_inpatient_stays') }}),
 codes AS (SELECT * FROM {{ ref('planned_readmission_codes') }}),
 inpatient AS (

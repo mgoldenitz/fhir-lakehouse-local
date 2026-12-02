@@ -6,7 +6,7 @@
 WITH imp AS (
     SELECT e.encounter_key, e.patient_key, e.start_ts, e.end_ts,
            e.type_display, e.reason_snomed_code, e.reason_display, o.organization
-    FROM {{ source('silver', 'encounters') }} e
+    FROM {{ ref('stg_encounters') }} e
     LEFT JOIN {{ ref('stg_encounter_organizations') }} o USING (encounter_key)
     WHERE e.class_code = 'IMP' AND e.end_ts IS NOT NULL
 ),

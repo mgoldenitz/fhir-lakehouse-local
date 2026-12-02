@@ -8,7 +8,7 @@ Reason: the data is about 500 MB, and it must stay out of OneDrive.
 
 ## Readmission rules: transfer merge (rule b) and planned chemotherapy (rule a1)
 
-Date: 2026-11-30. These rules apply only to the dbt project. 03_gold_and_checks.py keeps the old logic, so its gold_readmission_30d no longer matches the dbt table.
+Date: 2026-11-30. These rules apply only to the dbt project. legacy/03_gold_and_checks.py keeps the old logic, so its gold_readmission_30d no longer matches the dbt table.
 
 Rule b merges transfers. int_inpatient_stays joins consecutive IMP encounters of one patient into one stay when the next part starts less than 24 hours after the end of the stay so far, or before it ends. The stay keeps the start, type, reason and organization of the first part, and the latest end of all parts. It also keeps part_count and the list of encounter keys. This is adapted from the transfer handling in the CMS hospital-wide readmission measure, where a transfer to another unit or hospital continues the index stay and is not a readmission.
 
@@ -23,3 +23,15 @@ Limits:
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. A real readmission that starts less than 24 hours after discharge is merged into the index stay.
 - The chemotherapy codes fit only this Synthea lung cancer module. Other treatments in the CMS list (for example other chemotherapy, dialysis or rehabilitation) are not in the seed.
 - The final rate is 1 readmission in 145 stays. This has no statistical weight.
+
+## Silver in dbt, Python transforms retired to legacy/
+
+Date: 2026-12-01. Silver is now built by dbt. The staging models stg_patients, stg_encounters, stg_conditions and stg_observations replace the Silver Parquet files that 02_silver_transform.py wrote. stg_patient_map holds the patient key and date shift that the other four models use. The new macros ts and coding_for in dbt/macros/silver.sql are copies of the Python macros. The Gold models read the staging models with ref(), and sources.yml has only the Bronze source.
+
+Before the switch, each dbt model was compared with the Python Silver Parquet with EXCEPT ALL in both directions. Row counts (112, 7,548, 4,017 and 85,806), column names, types and order were the same, with 0 differing rows. After the switch, every Gold table was the same as before, row for row.
+
+02_silver_transform.py and 03_gold_and_checks.py moved to legacy/ and are kept as the parity baseline. run_all.py now runs 01_bronze_ingest.py and then dbt build.
+
+Reason: one tool for all transforms and checks, and one copy of the logic.
+
+Limit: Silver is now a table in the dbt DuckDB file, not a Parquet file. A tool that read data/silver/*.parquet must now read the DuckDB file. The old Parquet files in C:\data are not deleted, so they go stale after the next Bronze run.

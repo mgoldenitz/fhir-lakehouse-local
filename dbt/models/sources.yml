@@ -1,27 +1,6 @@
 version: 2
 
-# Silver Parquet written by 02_silver_transform.py.
 sources:
-  - name: silver
-    config:
-      meta:
-        external_location: "read_parquet('{{ env_var('FHIR_DATA_DIR', '../data') }}/silver/{name}.parquet')"
-    tables:
-      - name: patients
-      # Python gate: "Silver rows with a NULL patient_key"
-      - name: encounters
-        columns:
-          - name: patient_key
-            data_tests: [not_null]
-      - name: conditions
-        columns:
-          - name: patient_key
-            data_tests: [not_null]
-      - name: observations
-        columns:
-          - name: patient_key
-            data_tests: [not_null]
-
   # Bronze Parquet written by 01_bronze_ingest.py. Read only by the staging models.
   - name: bronze
     config:
