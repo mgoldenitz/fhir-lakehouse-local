@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: int_inpatient_stays
+    columns:
+      - name: encounter_key  # the first part of the stay
+        data_tests: [unique, not_null]

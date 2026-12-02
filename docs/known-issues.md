@@ -20,8 +20,6 @@ The planned-readmission codes fit only this Synthea lung cancer module. Other pl
 
 The final rate is 1 readmission in 145 stays. This has no statistical weight.
 
-The regression tests find patients by the first 10 characters of patient_key. These keys depend on FHIR_HASH_SALT. If the salt changes, update the tests.
-
 The dbt macro pkey puts the salt into the compiled SQL under dbt/target. That folder is in .gitignore.
 
 ## dbt

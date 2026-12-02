@@ -41,3 +41,10 @@ models:
               arguments:
                 to: ref('fact_encounters')
                 field: encounter_key
+      - name: readmit_is_planned
+        data_tests: [not_null]
+
+  - name: readmission_summary
+    columns:
+      - name: stage
+        data_tests: [unique, not_null]
