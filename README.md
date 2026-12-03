@@ -75,21 +75,6 @@ Silver observations is larger than the 60,184 Observation resources because mult
 
 There is no planned-readmission exclusion, which the CMS measure has. In this sample, 9 of the 14 readmissions come from repeated stays for stage 1 non-small cell lung cancer, which look like scheduled treatment. With 160 rows the table is a working feature set for practice, not enough to train a useful model. A larger Synthea run (the generator needs Java 17 or newer) would fix that.
 
-## Changes from the Gemini version
-
-Gemini's code runs once the folders exist, but these problems showed up when it was run against the same data:
-
-- It never creates `data/bronze`, `data/silver` or `data/gold`, so step 1 fails on a fresh folder with "Cannot open file".
-- It takes the first coding in each observation and calls it LOINC. 160 visual acuity observations have a SNOMED CT code first, so Gemini's table labels SNOMED codes 413077008 and 413078003 as LOINC, and its LOINC quality gate still passes because it only checks for NULL. This version picks codes by code system.
-- `date_diff('year', ...)` counts calendar-year boundaries, not birthdays. It overstated age in 19,952 of Gemini's 47,687 lab rows (42%). This version uses `date_sub('year', ...)`.
-- `TRY_CAST(... AS TIMESTAMP)` drops the UTC offset. `2017-06-19T05:02:57-05:00` becomes 05:02 instead of 10:02 UTC. This version parses with the offset and stores UTC.
-- Observations with `component` values (blood pressure and survey panels) have no top-level `valueQuantity`, so Gemini's Gold table drops them. This version keeps one row per component.
-- Bronze overwrites one Parquet file on each run, so it is not append-only.
-- It hashes patient ids with no salt, so anyone holding the source ids can rebuild the keys. It also keeps full birth dates. Neither meets HIPAA Safe Harbor, which removes all date elements except the year. This version uses a salted hash and per-patient date shifting. That is pseudonymization suitable for a prototype on synthetic data, and it is still not Safe Harbor.
-- `assert` statements are skipped when Python runs with `-O`. The gates here exit with code 1 instead.
-
-Gemini's patient key logic was correct for this data: Synthea writes subject references as `urn:uuid:<id>`, and the hashed ids matched. This version also accepts `Patient/<id>` references.
-
 ## Using the Gold tables
 
 Power BI and Tableau can open the CSV files in `data\gold\` directly. In Python:
