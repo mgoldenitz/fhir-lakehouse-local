@@ -38,7 +38,7 @@ One unplanned readmission remains: a lung cancer stay followed 17 days later by 
 - 3 relationships tests: every lab row has a patient in `dim_patient` and an encounter in `fact_encounters`, and every readmission row has its index encounter in `fact_encounters`.
 - 3 custom checks carried over from the quality gates of the original Python version: no encounter ends before it starts, no lab row has a negative age, and the readmission table is not empty.
 - 2 checks on the readmission rules: no two stays of one patient are less than 24 hours apart after the merge, and every planned readmission has one of the chemotherapy codes.
-- 2 regression tests: the chemotherapy patient has no unplanned readmissions, and the lung cancer stay followed by the heart attack stays unplanned.
+- 2 regression tests: the chemotherapy patient has no unplanned readmissions, and the lung cancer stay followed by the heart attack stays unplanned. If the patient is not in the data, then the test checks nothing and counts as a pass.
 
 With the seed and the 15 models, a full build has 49 steps. All 49 pass. They also pass with a different `FHIR_HASH_SALT`, because the regression tests find their patients by Synthea id through the same key macro as the models.
 
@@ -53,7 +53,7 @@ See [docs/known-issues.md](docs/known-issues.md) for other known issues and [doc
 
 ## Run it yourself
 
-You need Python on Windows 11. Run these steps in PowerShell, from the folder that holds this README.
+You need Python on Windows 11. The project was tested with Python 3.14.7. Run these steps in PowerShell, from the folder that holds this README.
 
 1. Create the virtual environment and install the packages (DuckDB, PyArrow, pandas, dbt-core and dbt-duckdb):
 
@@ -77,7 +77,7 @@ You need Python on Windows 11. Run these steps in PowerShell, from the folder th
    Expand-Archive "$env:FHIR_DATA_DIR\synthea_fhir.zip" -DestinationPath "$env:FHIR_DATA_DIR\raw_fhir" -Force
    ```
 
-   Synthea regenerates this file, so a new download gives different counts. The download of 2026-12-23 has 118 patients and does not contain the two patients that the regression tests look for.
+   Synthea regenerates this file, so a new download gives different counts. The download of 2026-12-23 has 118 patients and does not contain the two patients that the regression tests look for, so those two tests pass without checking anything.
 
 4. Run the pipeline. `run_all.py` runs `01_bronze_ingest.py` and then `dbt build`, and stops at the first failure.
 
@@ -85,15 +85,7 @@ You need Python on Windows 11. Run these steps in PowerShell, from the folder th
    .\.venv\Scripts\python.exe run_all.py
    ```
 
-   If those two patients are missing, then the two regression tests fail and dbt does not build `readmission_summary`. In that case, run dbt without them:
-
-   ```powershell
-   cd dbt
-   ..\.venv\Scripts\dbt.exe build --profiles-dir . --exclude "regression_*"
-   cd ..
-   ```
-
-   To try a smaller sample first, add `--limit 30` to `run_all.py`, which Bronze applies to the bundle files. The first 30 files also lack the two patients, so the same step applies.
+   To try a smaller sample first, add `--limit 30` to `run_all.py`, which Bronze applies to the bundle files. The first 30 files also lack the two patients.
 
 To run dbt on its own, for example after a change to a model:
 

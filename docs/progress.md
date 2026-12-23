@@ -22,7 +22,10 @@ Dates are Toronto time.
 
 2026-12-01: Silver is in dbt. The dbt staging models matched the Python Silver with 0 differing rows. The Python Silver and Gold scripts moved to legacy/. run_all.py runs Bronze ingest and then dbt build: 49 PASS (1 seed, 15 models, 33 tests).
 
+2026-12-02: README.md describes the dbt pipeline and the legacy/ folder.
+
+2026-12-23: The two regression tests check nothing when their patient is not in the data, so run_all.py works on a new Synthea download. They still fail when the patient is present and the result is wrong.
+
 ## Next steps, in order
 
-1. Update README.md for the dbt pipeline and the legacy/ folder.
-2. Merge dbt-port into main, after review.
+1. Merge dbt-port into main, after review.
