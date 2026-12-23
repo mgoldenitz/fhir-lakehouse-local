@@ -48,6 +48,7 @@ With the seed and the 15 models, a full build has 49 steps. All 49 pass. They al
 - The final rate is 1 readmission in 145 stays. This has no statistical weight.
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. As such, a real readmission that starts less than 24 hours after discharge is merged into the index stay.
 - Rule b also joins 5 moves from a hospital to a skilled nursing facility. CMS does not treat these as hospital transfers and starts the 30 days at the hospital discharge. In this data the difference does not hide any readmission.
+- 12 of the 145 stays are skilled nursing facility stays that rule b did not join to a hospital stay. CMS would not count them as hospital stays. Without them, the result is 1 of 133 stays (0.8%).
 - The chemotherapy codes fit only this Synthea lung cancer module. Other planned care in the CMS list, such as rehabilitation or organ transplants, is not in the seed.
 
 See [docs/known-issues.md](docs/known-issues.md) for other known issues and [docs/decisions.md](docs/decisions.md) for the reasons behind each design choice.
