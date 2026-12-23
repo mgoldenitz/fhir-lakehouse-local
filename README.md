@@ -18,13 +18,13 @@ The data never goes into git. It lives in the folder named by the `FHIR_DATA_DIR
 
 `gold_readmission_30d` has one row for each eligible inpatient stay. A stay is eligible when the patient did not die during it and the data continues for at least 30 days after discharge. `readmitted_30d` is true when the next inpatient stay starts within 30 days of discharge and is not planned. Each row also has features such as age at admission, length of stay, prior inpatient and emergency visits, chronic conditions and the last BMI before discharge.
 
-`readmission_summary` shows the effect of each rule:
+`readmission_summary` shows the effect of each rule. The eligible stays belong to 48 patients at every stage.
 
-- Original logic: 14 of 160 stays readmitted (8.8%), across 48 patients.
-- After the transfer merge (rule b): 10 of 145 stays (6.9%), 48 patients.
-- After the planned-readmission rule (rule a1): 1 of 145 stays (0.7%), 48 patients.
+- Original logic: 14 of 160 stays readmitted (8.8%).
+- After the transfer merge (rule b): 10 of 145 stays (6.9%).
+- After the planned-readmission rule (rule a1): 1 of 145 stays (0.7%).
 
-Rule b merges transfers. Synthea writes a move inside the hospital as a new inpatient encounter, so the original logic counted some transfers as readmissions. Rule b joins inpatient encounters of one patient into one stay when the next one starts less than 24 hours after the previous one ends, or overlaps it. This joined 26 encounters into 11 stays, so the count fell from 160 to 145, and it removed 4 readmissions. In all 4, a hospital admission (one of them to thoracic surgery) was followed by an ICU stay and then a ward stay. The rule is adapted from the transfer handling in the Centers for Medicare & Medicaid Services (CMS) hospital-wide readmission measure, where a transfer continues the index stay.
+Rule b merges transfers. Synthea writes a move inside the hospital as a new inpatient encounter, so the original logic counted some transfers as readmissions. Rule b joins inpatient encounters of one patient into one stay when the next one starts less than 24 hours after the previous one ends, or overlaps it. This joined 26 encounters into 11 stays, so the count fell from 160 to 145, and it removed 4 readmissions. In all 4, a hospital admission (one of them to thoracic surgery) was followed by an ICU stay and then a ward stay. The rule is adapted from the Centers for Medicare & Medicaid Services (CMS) hospital-wide readmission measure, which leaves out the earlier stays in a transfer chain and counts readmissions from the final discharge.
 
 Rule a1 marks planned readmissions. A readmission is planned when its stay is for stage 1 non-small cell lung cancer and includes combined chemotherapy and radiation therapy, cisplatin or paclitaxel. In other words, scheduled chemotherapy-radiation stays for lung cancer are not counted as readmissions. The rule is adapted from the CMS Planned Readmission Algorithm v4, where maintenance chemotherapy is always planned. The codes are in `dbt/seeds/planned_readmission_codes.csv`.
 
@@ -47,7 +47,7 @@ With the seed and the 15 models, a full build has 49 steps. All 49 pass. They al
 - The data is synthetic and covers 112 patients. This means the results show that the pipeline works, not anything about real hospitals.
 - The final rate is 1 readmission in 145 stays. This has no statistical weight.
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. As such, a real readmission that starts less than 24 hours after discharge is merged into the index stay.
-- The chemotherapy codes fit only this Synthea lung cancer module. Other planned care in the CMS list, such as dialysis or rehabilitation, is not in the seed.
+- The chemotherapy codes fit only this Synthea lung cancer module. Other planned care in the CMS list, such as rehabilitation or organ transplants, is not in the seed.
 
 See [docs/known-issues.md](docs/known-issues.md) for other known issues and [docs/decisions.md](docs/decisions.md) for the reasons behind each design choice.
 
