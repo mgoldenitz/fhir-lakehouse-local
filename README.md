@@ -104,7 +104,7 @@ cd dbt
 
 Run dbt from the `dbt` folder, because `--profiles-dir .` points to `dbt/profiles.yml`.
 
-The keys are hashed with the salt in `FHIR_HASH_SALT`. If it is not set, the default `local-dev-salt-change-me` is used, which is a development placeholder and not a secret. To use your own salt, set it in the same window before you run:
+The keys are hashed with the salt in `FHIR_HASH_SALT`. If it is not set, the default `local-dev-salt-change-me` is used, which is a development placeholder and not a secret. The default is acceptable here because Synthea patients are not real. Real patient data would need a private salt, kept in a secret manager and out of git. To use your own salt, set it in the same window before you run:
 
 ```powershell
 $env:FHIR_HASH_SALT = "any-long-random-string"
