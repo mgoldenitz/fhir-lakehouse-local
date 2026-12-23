@@ -69,7 +69,7 @@ You need Python on Windows 11. Run these steps in PowerShell, from the folder th
    $env:FHIR_DATA_DIR = "C:\data\fhir-lakehouse-local"
    ```
 
-3. Create the folders and download the Synthea sample. The zip is about 39 MB and expands to 114 JSON files (about 500 MB): 112 patient bundles plus one hospital and one practitioner bundle.
+3. Create the folders and download the Synthea sample. The copy used for the numbers above was about 39 MB and expanded to 114 JSON files (about 500 MB): 112 patient bundles plus one hospital and one practitioner bundle.
 
    ```powershell
    New-Item -ItemType Directory -Force "$env:FHIR_DATA_DIR\raw_fhir", "$env:FHIR_DATA_DIR\dbt" | Out-Null
@@ -77,7 +77,7 @@ You need Python on Windows 11. Run these steps in PowerShell, from the folder th
    Expand-Archive "$env:FHIR_DATA_DIR\synthea_fhir.zip" -DestinationPath "$env:FHIR_DATA_DIR\raw_fhir" -Force
    ```
 
-   Synthea regenerates this file, so your counts may differ from the ones above.
+   Synthea regenerates this file, so a new download gives different counts. The download of 2026-12-23 has 118 patients and does not contain the two patients that the regression tests look for.
 
 4. Run the pipeline. `run_all.py` runs `01_bronze_ingest.py` and then `dbt build`, and stops at the first failure.
 
@@ -85,7 +85,15 @@ You need Python on Windows 11. Run these steps in PowerShell, from the folder th
    .\.venv\Scripts\python.exe run_all.py
    ```
 
-   To try a smaller sample first, add `--limit 30`, which Bronze applies to the bundle files.
+   If those two patients are missing, then the two regression tests fail and dbt does not build `readmission_summary`. In that case, run dbt without them:
+
+   ```powershell
+   cd dbt
+   ..\.venv\Scripts\dbt.exe build --profiles-dir . --exclude "regression_*"
+   cd ..
+   ```
+
+   To try a smaller sample first, add `--limit 30` to `run_all.py`, which Bronze applies to the bundle files. The first 30 files also lack the two patients, so the same step applies.
 
 To run dbt on its own, for example after a change to a model:
 
