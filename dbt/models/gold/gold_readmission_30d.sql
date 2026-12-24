@@ -30,7 +30,7 @@ labelled AS (
     WINDOW w AS (PARTITION BY patient_key ORDER BY start_ts)
 ),
 stay_parts AS (
-    SELECT encounter_key AS stay_key, unnest(encounter_keys) AS part_key FROM stays
+    SELECT encounter_key AS stay_key, {{ unnest_list('encounter_keys') }} AS part_key FROM stays
 ),
 planned AS (
     -- Rule a1 (CMS PRA v4 "always planned" maintenance chemotherapy): a stay is planned when its reason is a
@@ -40,7 +40,7 @@ planned AS (
     -- procedure, whatever its reason is.
     SELECT sp.stay_key,
            CASE WHEN bool_or(c.rule = 'a3_procedure') THEN 'a3 transplant: ' ELSE 'a1 maintenance chemotherapy: ' END
-               || string_agg(DISTINCT c.code, ', ' ORDER BY c.code) AS planned_reason
+               || {{ distinct_codes('c.code') }} AS planned_reason
     FROM stay_parts sp
     JOIN stays st ON st.encounter_key = sp.stay_key
     JOIN (SELECT encounter_key, code_system, code FROM {{ ref('stg_procedures') }}
@@ -87,7 +87,7 @@ stay_dx AS (
     GROUP BY sp.stay_key
 ),
 last_bmi AS (
-    SELECT i.encounter_key, arg_max(o.numeric_value, o.observation_ts) AS last_bmi
+    SELECT i.encounter_key, max_by(o.numeric_value, o.observation_ts) AS last_bmi
     FROM eligible i JOIN s_observations o
       ON o.patient_key = i.patient_key AND o.loinc_code = '39156-5' AND o.observation_ts <= i.end_ts
     GROUP BY i.encounter_key
@@ -99,8 +99,8 @@ SELECT e.encounter_key AS index_encounter_key,
        e.type_display AS admission_type,
        e.reason_display AS admission_reason,
        e.gender,
-       date_sub('year', e.birth_date_shifted, CAST(e.start_ts AS DATE)) AS age_at_admit,
-       round(date_diff('minute', e.start_ts, e.end_ts) / 1440.0, 2) AS length_of_stay_days,
+       {{ full_years('e.birth_date_shifted', 'CAST(e.start_ts AS DATE)') }} AS age_at_admit,
+       round({{ minutes_between('e.start_ts', 'e.end_ts') }} / 1440.0, 2) AS length_of_stay_days,
        coalesce(pu.prior_inpatient_365d, 0) AS prior_inpatient_365d,
        coalesce(pu.prior_ed_180d, 0) AS prior_ed_180d,
        coalesce(pu.prior_encounters_365d, 0) AS prior_encounters_365d,
@@ -110,7 +110,7 @@ SELECT e.encounter_key AS index_encounter_key,
        {%- endfor %}
        coalesce(sd.diagnoses_this_stay, 0) AS diagnoses_this_stay,
        lb.last_bmi,
-       round(date_diff('minute', e.end_ts, e.next_admit_ts) / 1440.0, 2) AS days_to_next_admit,
+       round({{ minutes_between('e.end_ts', 'e.next_admit_ts') }} / 1440.0, 2) AS days_to_next_admit,
        coalesce(r.readmitted_30d_any AND pl.stay_key IS NULL, false) AS readmitted_30d,
        CASE WHEN r.readmitted_30d_any THEN e.next_encounter_key END AS readmit_encounter_key,
        r.readmitted_30d_any,

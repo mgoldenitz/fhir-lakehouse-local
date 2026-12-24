@@ -1,5 +1,5 @@
 -- Organization per encounter. Silver encounters do not carry it.
 SELECT {{ pkey('encounter', 'resource_id') }} AS encounter_key,
-       (j->>'$.serviceProvider.display') AS organization
+       {{ json_text('j', '$.serviceProvider.display') }} AS organization
 FROM {{ ref('bronze_latest') }}
 WHERE resource_type = 'Encounter'

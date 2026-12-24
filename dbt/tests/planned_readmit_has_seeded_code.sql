@@ -1,7 +1,7 @@
 -- Rules a1 and a3: every planned readmission must have a seeded chemo or transplant code in one of its parts.
 WITH planned_care_stays AS (
     SELECT DISTINCT s.encounter_key
-    FROM (SELECT encounter_key, unnest(encounter_keys) AS part_key FROM {{ ref('int_inpatient_stays') }}) s
+    FROM (SELECT encounter_key, {{ unnest_list('encounter_keys') }} AS part_key FROM {{ ref('int_inpatient_stays') }}) s
     JOIN (SELECT encounter_key, code_system, code FROM {{ ref('stg_procedures') }}
           UNION ALL
           SELECT encounter_key, code_system, code FROM {{ ref('stg_medication_administrations') }}) x

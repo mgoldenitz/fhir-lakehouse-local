@@ -22,15 +22,15 @@ numbered AS (
     FROM ordered
 )
 -- The stay keeps the first part's key, start, type, reason and organization, and the latest end of any part.
-SELECT first(encounter_key ORDER BY start_ts, encounter_key) AS encounter_key,
+SELECT {{ first_by('encounter_key', ['start_ts', 'encounter_key']) }} AS encounter_key,
        patient_key,
        min(start_ts) AS start_ts,
        max(end_ts) AS end_ts,
-       first(type_display ORDER BY start_ts, encounter_key) AS type_display,
-       first(reason_snomed_code ORDER BY start_ts, encounter_key) AS reason_snomed_code,
-       first(reason_display ORDER BY start_ts, encounter_key) AS reason_display,
-       first(organization ORDER BY start_ts, encounter_key) AS organization,
+       {{ first_by('type_display', ['start_ts', 'encounter_key']) }} AS type_display,
+       {{ first_by('reason_snomed_code', ['start_ts', 'encounter_key']) }} AS reason_snomed_code,
+       {{ first_by('reason_display', ['start_ts', 'encounter_key']) }} AS reason_display,
+       {{ first_by('organization', ['start_ts', 'encounter_key']) }} AS organization,
        count(*) AS part_count,
-       list(encounter_key ORDER BY start_ts, encounter_key) AS encounter_keys
+       {{ list_by('encounter_key', ['start_ts', 'encounter_key']) }} AS encounter_keys
 FROM numbered
 GROUP BY patient_key, stay_no

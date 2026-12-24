@@ -10,3 +10,13 @@ fhir_lakehouse:
       threads: 1
       settings:
         TimeZone: UTC  # same as common.connect()
+    # Used only by run_databricks.py, which finds the SQL warehouse and sets both variables.
+    # Sign-in is OAuth in the browser, so there is no token.
+    databricks:
+      type: databricks
+      auth_type: oauth
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      catalog: workspace
+      schema: fhir_lakehouse
+      threads: 4
