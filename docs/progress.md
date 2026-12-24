@@ -34,6 +34,4 @@ Dates are Toronto time.
 
 2026-12-24: The pipeline ran on 5,000 living Synthea patients: 65 of 7,415 stays (0.9%) after all the rules. See docs/larger-run.md.
 
-## Next steps, in order
-
-1. Run the same dbt models on Databricks Free Edition.
+2026-12-24: The same dbt models ran on Databricks Free Edition, with 112 patients and with 5,000 living patients. All 49 steps passed in both runs, and the readmission results match DuckDB. See "Databricks run" in README.md.

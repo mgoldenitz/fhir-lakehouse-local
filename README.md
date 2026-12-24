@@ -1,6 +1,6 @@
 # fhir-lakehouse-local
 
-fhir-lakehouse-local is a local ELT pipeline that loads Synthea FHIR R4 patient data into DuckDB and models 30-day hospital readmissions with dbt. It runs on one Windows laptop with no database server or cloud account. The test data is the Synthea sample of 112 patients (161,528 FHIR resources).
+fhir-lakehouse-local is a local ELT pipeline that loads Synthea FHIR R4 patient data into DuckDB and models 30-day hospital readmissions with dbt. It runs on one Windows laptop with no database server or cloud account. The same dbt models also run on Databricks and give the same results. The test data is the Synthea sample of 112 patients (161,528 FHIR resources).
 
 ## How it works
 
@@ -10,7 +10,7 @@ The pipeline has three layers: Bronze, Silver and Gold.
 - Silver: the dbt staging models keep the latest copy of each resource (`bronze_latest`) and turn it into typed tables: `stg_patients`, `stg_encounters`, `stg_conditions` and `stg_observations`, plus `stg_procedures`, `stg_medication_administrations` and `stg_encounter_organizations` for the readmission rules. Patient and encounter ids become salted SHA-256 keys, and the dates of each patient are shifted by one offset of -30 to +30 days, which comes from the salted id.
 - Gold: the dbt models `dim_patient`, `fact_encounters`, `fact_lab_observations`, `int_inpatient_stays`, `gold_readmission_30d` and `readmission_summary`.
 
-dbt (data build tool) runs the SQL models in dependency order and then runs the tests on each model. The dbt-duckdb adapter writes every model as a table in one DuckDB file.
+dbt (data build tool) runs the SQL models in dependency order and then runs the tests on each model. The dbt-duckdb adapter writes every model as a table in one DuckDB file. This is the default, and the Databricks run is optional.
 
 The data never goes into git. It lives in the folder named by the `FHIR_DATA_DIR` environment variable: the raw bundles in `raw_fhir`, Bronze in `bronze`, and the DuckDB file in `dbt\fhir_lakehouse.duckdb`. `.gitignore` also excludes every Parquet and DuckDB file.
 
@@ -41,6 +41,19 @@ The same models also ran on 5,000 living patients from Synthea 4.0.0 (5,762 with
 - After the planned-readmission rules (a1 and a3): 65 of 7,415 stays (0.9%).
 
 Of the 65, 27 are ward stays 1 to 29 days after heart surgery, which may be planned follow-up care. No code shows this, so they still count. [docs/larger-run.md](docs/larger-run.md) has the time and memory of each step, the stays that CMS would leave out, and the commands to repeat the run.
+
+## Databricks run
+
+The same dbt models also ran on Databricks Free Edition, on its serverless SQL warehouse (size 2X-Small), with the dbt-databricks adapter. There is one set of model files. The SQL that DuckDB and Databricks write differently, such as reading a path from FHIR JSON, is in macros in `dbt/macros`, and dbt picks the version for the database it runs on.
+
+`run_databricks.py` uploads the Bronze file, runs `dbt build` on Databricks and then compares every table with the local DuckDB file. All 49 steps passed in both runs, and the readmission results are the same as on DuckDB:
+
+- 112 patients: 14 of 160, 10 of 145 and 1 of 145 stays. `dbt build` took 72 seconds. All 16 tables were compared row by row.
+- 5,000 living patients: 1,059 of 7,822, 927 of 7,415 and 65 of 7,415 stays. `dbt build` took 94 seconds. 13 tables were compared row by row. The 3 tables with more than 1 million rows were compared by row count, because a full comparison would download millions of rows.
+
+The only differences are in two rounded columns, `length_of_stay_days` and `days_to_next_admit`. When a value is exactly halfway, such as 0.075 days, DuckDB can round it down where Databricks rounds it up. This changed 5 values in the small run and 124 in the large run, each by 0.01 days. No readmission flag uses these columns.
+
+The Free Edition is small, so this run shows that the project works on both databases. It does not show how Databricks performs on a large cluster.
 
 ## Data quality
 
@@ -120,13 +133,26 @@ $env:FHIR_HASH_SALT = "any-long-random-string"
 
 A new salt changes every key, so use the same salt for every run you want to compare.
 
+### Run it on Databricks (optional)
+
+You need a [Databricks Free Edition](https://docs.databricks.com/aws/en/getting-started/free-edition) account and a finished local run. Install the adapter, set your workspace address (it ends in `.cloud.databricks.com`) and start the script:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-databricks.txt
+$env:DATABRICKS_HOST = Read-Host "Workspace address"
+.\.venv\Scripts\python.exe run_databricks.py
+```
+
+A browser window opens for the sign-in, so no access token is needed. The Databricks SDK saves the sign-in in your user folder, outside the repository. The tables go to the schemas `bronze` and `fhir_lakehouse` in the catalog `workspace`, and each run replaces the tables of the run before.
+
 ## Project layout
 
 - `01_bronze_ingest.py`: the Bronze ingest.
 - `common.py`: shared paths, including `FHIR_DATA_DIR`, and the DuckDB connection settings.
 - `run_all.py`: runs Bronze ingest and then `dbt build`.
-- `requirements.txt`: pinned Python packages.
-- `dbt/`: the dbt project. `models/staging` is Silver, `models/intermediate` holds the merged inpatient stays, `models/gold` is Gold, `tests` holds the custom and regression tests, `seeds` holds the planned-readmission codes, and `macros` holds the key and parsing macros.
+- `run_databricks.py`: runs the dbt models on Databricks and compares the tables with DuckDB.
+- `requirements.txt`: pinned Python packages. `requirements-databricks.txt` adds the Databricks adapter.
+- `dbt/`: the dbt project. `models/staging` is Silver, `models/intermediate` holds the merged inpatient stays, `models/gold` is Gold, `tests` holds the custom and regression tests, `seeds` holds the planned-readmission codes, and `macros` holds the key and parsing macros and the SQL that differs between DuckDB and Databricks.
 - `docs/`: decisions, known issues, progress notes and the larger run.
 - `legacy/`: the original Python Silver and Gold scripts.
 - `sample_output/`: Gold CSV files and the console output from a run of the original Python version.
@@ -134,7 +160,3 @@ A new salt changes every key, so use the same salt for every run you want to com
 ## Original Python version
 
 The first version of this project built Silver and Gold in Python, with 10 quality gates in place of the dbt tests. Those scripts are in [legacy/](legacy/README.md) and are kept as the parity baseline: the dbt Silver models matched their output with 0 differing rows. They do not include rule b or rule a1, so they reproduce the original result of 14 readmissions in 160 stays.
-
-## Next steps
-
-- Run the same dbt models on Databricks Free Edition.

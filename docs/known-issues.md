@@ -29,3 +29,13 @@ In dbt build, a failed test stops only the downstream models. The table that fai
 sources.yml finds the Bronze files through config: meta: external_location. Check this setting again when you move to dbt v2.
 
 When FHIR_DATA_DIR is not set, dbt uses ../data. This path is relative to the folder where dbt runs, so run dbt from the dbt folder. common.py does not have this limit.
+
+## Databricks
+
+DuckDB and Databricks round exact ties differently. For example, a stay of 108 minutes is 0.075 days, which is 0.07 in DuckDB and 0.08 in Databricks. This affects only length_of_stay_days and days_to_next_admit, by 0.01 days. run_databricks.py counts these values separately and accepts a gap of 0.01.
+
+run_databricks.py compares tables with more than 1 million rows by row count only.
+
+run_databricks.py uploads only the newest Bronze file. The results match DuckDB when that file has every resource, which is the case after a normal run_all.py.
+
+Databricks Free Edition has a daily limit on compute. When it is reached, compute stops until the next day.

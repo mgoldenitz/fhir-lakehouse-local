@@ -49,3 +49,20 @@ Before the switch, each dbt model was compared with the Python Silver Parquet wi
 Reason: one tool for all transforms and checks, and one copy of the logic.
 
 Limit: Silver is now a table in the dbt DuckDB file, not a Parquet file. A tool that read data/silver/*.parquet must now read the DuckDB file. The old Parquet files in C:\data are not deleted, so they go stale after the next Bronze run.
+
+## One set of models for DuckDB and Databricks
+
+Date: 2026-12-24. The models run on DuckDB (the default) and on Databricks. SQL that the two write differently is in macros with two versions: default__ for DuckDB and spark__ for Databricks. Most are in dbt/macros/dialect.sql, and the two that read FHIR codings and extensions are in dbt/macros/silver.sql.
+
+Reason: with a second set of models, each rule change would need two edits, and the two sets could drift apart.
+
+The change did not alter the DuckDB results. Every table was compared with the version before the change, with 0 differing rows.
+
+Two functions have the same purpose but not the same result, so the Databricks version follows DuckDB:
+
+- date_diff in DuckDB counts minute boundaries. timestampdiff in Databricks counts full minutes.
+- date_sub in DuckDB counts February 29 to February 28 of the next year as a full year. Databricks does not.
+
+Sign-in uses the browser (OAuth), so there is no access token to store. The workspace address comes from the DATABRICKS_HOST environment variable and is not in the repository.
+
+GitHub Actions runs only the DuckDB version, because it has no Databricks account. After a change to a model or macro, run run_databricks.py by hand.
