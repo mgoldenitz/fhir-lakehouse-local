@@ -12,7 +12,7 @@ Dates are Toronto time.
 
 2026-11-30: A baseline run matched the expected numbers: 161,528 Bronze resources, 14 of 160 stays readmitted (8.8%), 48 patients, and 9 PASS lines with no FAIL.
 
-2026-11-30: The project is in a private GitHub repository. Work is on the branch dbt-port.
+2026-11-30: The project is on GitHub. The dbt work is on the branch dbt-port.
 
 2026-11-30: dbt-duckdb builds Gold from Silver and replaces the Python quality gates with dbt tests.
 
@@ -28,6 +28,9 @@ Dates are Toronto time.
 
 2026-12-24: GitHub Actions runs run_all.py on every push, on the pinned Synthea sample behind the README numbers (synthea-sample-data commit 88f0535). The run fails if the resource count or the readmission results differ from the README. The README download link points to the same commit.
 
+2026-12-24: The branch dbt-port is merged into main. GitHub Actions passed on main.
+
 ## Next steps, in order
 
-1. Merge dbt-port into main, after review.
+1. Generate a larger Synthea population and run the same models on it.
+2. Run the same dbt models on Databricks Free Edition.
