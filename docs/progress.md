@@ -30,7 +30,9 @@ Dates are Toronto time.
 
 2026-12-24: The branch dbt-port is merged into main. GitHub Actions passed on main.
 
+2026-12-24: The pipeline ran on 1,000 living Synthea patients. Rule a1 now also covers small cell lung cancer and acute myeloid leukemia, and rule a3 marks transplants as planned (see docs/decisions.md). The 112-patient results did not change.
+
 ## Next steps, in order
 
-1. Generate a larger Synthea population and run the same models on it.
+1. Run the same models on 5,000 living Synthea patients.
 2. Run the same dbt models on Databricks Free Edition.

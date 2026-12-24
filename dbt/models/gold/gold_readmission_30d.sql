@@ -1,5 +1,5 @@
 -- Started as gold_readmission_30d in legacy/03_gold_and_checks.py. Since the readmission rules (docs/decisions.md):
--- index stays come from int_inpatient_stays (rule b), and readmitted_30d is unplanned only (rule a1).
+-- index stays come from int_inpatient_stays (rule b), and readmitted_30d is unplanned only (rules a1 and a3).
 -- SNOMED CT codes Synthea uses for common chronic conditions.
 {%- set comorbidities = {
     "has_diabetes": ["44054006"],
@@ -36,16 +36,20 @@ planned AS (
     -- Rule a1 (CMS PRA v4 "always planned" maintenance chemotherapy): a stay is planned when its reason is a
     -- seeded a1_reason and a part has a seeded procedure or medication. Any other reason, such as an acute
     -- NSTEMI, leaves it unplanned.
+    -- Rule a3 (CMS PRA v4 "always planned" transplants): a stay is planned when a part has a seeded transplant
+    -- procedure, whatever its reason is.
     SELECT sp.stay_key,
-           'a1 maintenance chemotherapy: ' || string_agg(DISTINCT c.code, ', ' ORDER BY c.code) AS planned_reason
+           CASE WHEN bool_or(c.rule = 'a3_procedure') THEN 'a3 transplant: ' ELSE 'a1 maintenance chemotherapy: ' END
+               || string_agg(DISTINCT c.code, ', ' ORDER BY c.code) AS planned_reason
     FROM stay_parts sp
     JOIN stays st ON st.encounter_key = sp.stay_key
     JOIN (SELECT encounter_key, code_system, code FROM {{ ref('stg_procedures') }}
           UNION ALL
           SELECT encounter_key, code_system, code FROM {{ ref('stg_medication_administrations') }}) x
       ON x.encounter_key = sp.part_key
-    JOIN codes c ON c.code = x.code AND c.code_system = x.code_system AND c.rule IN ('a1_procedure', 'a1_medication')
-    WHERE st.reason_snomed_code IN (SELECT code FROM codes WHERE rule = 'a1_reason')
+    JOIN codes c ON c.code = x.code AND c.code_system = x.code_system AND c.rule IN ('a1_procedure', 'a1_medication', 'a3_procedure')
+    WHERE c.rule = 'a3_procedure'
+       OR st.reason_snomed_code IN (SELECT code FROM codes WHERE rule = 'a1_reason')
     GROUP BY sp.stay_key
 ),
 eligible AS (

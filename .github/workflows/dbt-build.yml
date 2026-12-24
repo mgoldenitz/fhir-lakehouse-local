@@ -55,7 +55,7 @@ jobs:
               # stage, readmitted, stays, patients
               ("original", 14, 160, 48),
               ("after transfer merge (rule b)", 10, 145, 48),
-              ("after planned rule (rule a1)", 1, 145, 48),
+              ("after planned rules (a1 and a3)", 1, 145, 48),
           ]
           print("expected:", *expected, "actual:", *actual, sep="\n  ")
           if actual != expected:

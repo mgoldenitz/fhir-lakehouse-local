@@ -23,8 +23,20 @@ Limits:
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. A real readmission that starts less than 24 hours after discharge is merged into the index stay.
 - Rule b also joins 5 moves from a hospital to a skilled nursing facility. CMS does not treat these as hospital transfers and starts the 30 days at the hospital discharge. In this data the difference does not hide any readmission.
 - 12 of the 145 stays are skilled nursing facility stays that rule b did not join to a hospital stay. CMS would not count them as hospital stays. Without them, the result is 1 of 133 stays (0.8%).
-- The chemotherapy codes fit only this Synthea lung cancer module. Other treatments in the CMS list (for example other chemotherapy, rehabilitation or organ transplants) are not in the seed.
+- The planned-care codes cover the inpatient chemotherapy and the transplants in the Synthea 4.0.0 modules. Other treatments in the CMS list, such as rehabilitation, are not in the seed.
 - The final rate is 1 readmission in 145 stays. This has no statistical weight.
+
+## More planned-care codes: rule a1 extended, rule a3 for transplants
+
+Date: 2026-12-24. The pipeline ran on 1,000 living Synthea patients (1,156 with the deceased, Synthea 4.0.0, seed 20261224). Rule a1 was too narrow: 113 of 1,604 stays (7.0%) counted as unplanned readmissions. Of these, 101 were scheduled chemotherapy-radiation stays for small cell lung cancer, from 3 patients, and 2 were kidney transplants.
+
+Rule a1 now also covers small cell lung cancer (67811000119102, with etoposide 226719) and acute myeloid leukemia (91861009, with the chemotherapy procedure 367336001). The leukemia codes come from the Synthea module.
+
+Rule a3 is new. A readmission is planned when one of its parts has a transplant procedure (kidney, heart, lung or bone marrow), whatever its reason is. CMS always treats transplants as planned.
+
+With both changes, 10 of 1,604 stays (0.6%) count as unplanned readmissions. The 112-patient sample does not change: 14 of 160, 10 of 145 and 1 of 145. The third stage in readmission_summary is now called "after planned rules (a1 and a3)".
+
+Limit: 5 of the 10 are ward stays 1 to 20 days after heart valve or bypass surgery at the same hospital. They may be planned follow-up care, but no code shows this, so they still count.
 
 ## Silver in dbt, Python transforms retired to legacy/
 

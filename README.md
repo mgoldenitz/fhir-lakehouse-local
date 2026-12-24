@@ -22,11 +22,13 @@ The data never goes into git. It lives in the folder named by the `FHIR_DATA_DIR
 
 - Original logic: 14 of 160 stays readmitted (8.8%).
 - After the transfer merge (rule b): 10 of 145 stays (6.9%).
-- After the planned-readmission rule (rule a1): 1 of 145 stays (0.7%).
+- After the planned-readmission rules (a1 and a3): 1 of 145 stays (0.7%).
 
 Rule b merges transfers. Synthea writes a move to another unit or facility as a new inpatient encounter, so the original logic counted some transfers as readmissions. Rule b joins inpatient encounters of one patient into one stay when the next one starts less than 24 hours after the previous one ends, or overlaps it. This joined 26 encounters into 11 stays, so the count fell from 160 to 145, and it removed 4 readmissions. In all 4, a hospital admission (one of them to thoracic surgery) was followed by an ICU stay and then a ward stay. The rule is adapted from the Centers for Medicare & Medicaid Services (CMS) hospital-wide readmission measure, which leaves out the earlier stays in a transfer chain and counts readmissions from the final discharge. CMS applies this to transfers between hospitals. Here, 5 of the 11 joined stays are moves inside one organization, 5 are transfers to a skilled nursing facility, and 1 is a move between two organizations.
 
-Rule a1 marks planned readmissions. A readmission is planned when its stay is for stage 1 non-small cell lung cancer and includes combined chemotherapy and radiation therapy, cisplatin or paclitaxel. In other words, scheduled chemotherapy-radiation stays for lung cancer are not counted as readmissions. The rule is adapted from the CMS Planned Readmission Algorithm v4, where maintenance chemotherapy is always planned. The codes are in `dbt/seeds/planned_readmission_codes.csv`.
+Rule a1 marks planned readmissions. A readmission is planned when its stay is for stage 1 lung cancer (non-small cell or small cell) or acute myeloid leukemia and includes chemotherapy. In other words, scheduled chemotherapy stays are not counted as readmissions. The rule is adapted from the CMS Planned Readmission Algorithm v4, where maintenance chemotherapy is always planned. Rule a3 does the same for organ and bone marrow transplants, which are also always planned in the CMS algorithm. The codes for both rules are in `dbt/seeds/planned_readmission_codes.csv`.
+
+The first version of rule a1 covered only non-small cell lung cancer, because that was the only planned care in the 112-patient sample. A run on 1,000 living Synthea patients showed the gap: 101 of its 113 unplanned readmissions were scheduled chemotherapy for small cell lung cancer, and 2 were kidney transplants. The added codes do not change the results of the 112-patient sample.
 
 One unplanned readmission remains: a lung cancer stay followed 17 days later by a stay for a heart attack (acute non-ST elevation myocardial infarction). An acute reason such as this keeps a readmission unplanned, even for a patient in chemotherapy.
 
@@ -37,7 +39,7 @@ One unplanned readmission remains: a lung cancer stay followed 17 days later by 
 - 8 unique and 15 not_null tests on the keys of the staging, intermediate and Gold models.
 - 3 relationships tests: every lab row has a patient in `dim_patient` and an encounter in `fact_encounters`, and every readmission row has its index encounter in `fact_encounters`.
 - 3 custom checks carried over from the quality gates of the original Python version: no encounter ends before it starts, no lab row has a negative age, and the readmission table is not empty.
-- 2 checks on the readmission rules: no two stays of one patient are less than 24 hours apart after the merge, and every planned readmission has one of the chemotherapy codes.
+- 2 checks on the readmission rules: no two stays of one patient are less than 24 hours apart after the merge, and every planned readmission has one of the chemotherapy or transplant codes.
 - 2 regression tests: the chemotherapy patient has no unplanned readmissions, and the lung cancer stay followed by the heart attack stays unplanned. If the patient is not in the data, then the test checks nothing and counts as a pass.
 
 With the seed and the 15 models, a full build has 49 steps. All 49 pass. They also pass with a different `FHIR_HASH_SALT`, because the regression tests find their patients by Synthea id through the same key macro as the models.
@@ -51,7 +53,7 @@ GitHub Actions runs `run_all.py` on every push ([dbt-build.yml](.github/workflow
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. As such, a real readmission that starts less than 24 hours after discharge is merged into the index stay.
 - Rule b also joins 5 moves from a hospital to a skilled nursing facility. CMS does not treat these as hospital transfers and starts the 30 days at the hospital discharge. In this data the difference does not hide any readmission.
 - 12 of the 145 stays are skilled nursing facility stays that rule b did not join to a hospital stay. CMS would not count them as hospital stays. Without them, the result is 1 of 133 stays (0.8%).
-- The chemotherapy codes fit only this Synthea lung cancer module. Other planned care in the CMS list, such as rehabilitation or organ transplants, is not in the seed.
+- The planned-care codes cover the inpatient chemotherapy and the transplants in the Synthea 4.0.0 modules. Other planned care in the CMS list, such as rehabilitation, is not in the seed.
 
 See [docs/known-issues.md](docs/known-issues.md) for other known issues and [docs/decisions.md](docs/decisions.md) for the reasons behind each design choice.
 

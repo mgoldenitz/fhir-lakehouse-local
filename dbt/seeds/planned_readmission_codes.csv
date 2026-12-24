@@ -3,3 +3,14 @@ code,code_system,rule,description
 1736854,http://www.nlm.nih.gov/research/umls/rxnorm,a1_medication,Cisplatin 50 MG Injection
 583214,http://www.nlm.nih.gov/research/umls/rxnorm,a1_medication,PACLitaxel 100 MG Injection
 424132000,http://snomed.info/sct,a1_reason,Non-small cell carcinoma of lung TNM stage 1
+367336001,http://snomed.info/sct,a1_procedure,Chemotherapy
+226719,http://www.nlm.nih.gov/research/umls/rxnorm,a1_medication,etoposide 100 MG Injection [Etopophos]
+67811000119102,http://snomed.info/sct,a1_reason,Primary small cell malignant neoplasm of lung TNM stage 1
+91861009,http://snomed.info/sct,a1_reason,Acute myeloid leukemia
+70536003,http://snomed.info/sct,a3_procedure,Transplant of kidney
+32413006,http://snomed.info/sct,a3_procedure,Transplantation of heart
+88039007,http://snomed.info/sct,a3_procedure,Transplant of lung
+232657004,http://snomed.info/sct,a3_procedure,Single lung transplant
+58776007,http://snomed.info/sct,a3_procedure,Autologous bone marrow transplant
+58390007,http://snomed.info/sct,a3_procedure,Allogeneic bone marrow transplantation
+234336002,http://snomed.info/sct,a3_procedure,Hemopoietic stem cell transplant

@@ -18,7 +18,7 @@ stages AS (
     UNION ALL
     SELECT 2, 'after transfer merge (rule b)', patient_key, readmitted_30d_any FROM {{ ref('gold_readmission_30d') }}
     UNION ALL
-    SELECT 3, 'after planned rule (rule a1)', patient_key, readmitted_30d FROM {{ ref('gold_readmission_30d') }}
+    SELECT 3, 'after planned rules (a1 and a3)', patient_key, readmitted_30d FROM {{ ref('gold_readmission_30d') }}
 )
 SELECT stage_order, stage,
        count(*) AS stays,

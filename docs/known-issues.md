@@ -16,7 +16,7 @@ Fixed in dbt only (see docs/decisions.md): the planned chemotherapy visits of d4
 
 Synthea has no discharge disposition, so the time gap is the only transfer signal. A real readmission less than 24 hours after discharge is merged into the index stay.
 
-The planned-readmission codes fit only this Synthea lung cancer module. Other planned care is not in the seed.
+The planned-readmission codes cover the inpatient chemotherapy and the transplants in the Synthea 4.0.0 modules. Other planned care, such as rehabilitation, is not in the seed.
 
 The final rate is 1 readmission in 145 stays. This has no statistical weight.
 
