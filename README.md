@@ -1,6 +1,6 @@
 # fhir-lakehouse-local
 
-fhir-lakehouse-local is a local ELT pipeline that loads Synthea FHIR R4 patient data into DuckDB and models 30-day hospital readmissions with dbt. It runs on one Windows laptop with no database server or cloud account. The same dbt models also run on Databricks and give the same results. The test data is the Synthea sample of 112 patients (161,528 FHIR resources).
+fhir-lakehouse-local is a local ELT pipeline that loads synthetic patient records from Synthea into DuckDB and models 30-day hospital readmissions with dbt. The records are in FHIR R4 (Fast Healthcare Interoperability Resources), a standard format for exchanging health records.
 
 ![Pipeline, left to right: Synthea FHIR data, Bronze, then the same dbt Silver and Gold models on DuckDB and on Databricks, then a comparison of the tables](docs/figures/pipeline.svg)
 
