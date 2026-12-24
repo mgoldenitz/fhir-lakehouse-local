@@ -1,0 +1,45 @@
+version: 2
+
+# Primary key tests for the staging models.
+models:
+  - name: bronze_latest
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "resource_type || '|' || resource_id"
+    columns:
+      - name: resource_type
+        data_tests: [not_null]
+      - name: resource_id
+        data_tests: [not_null]
+
+  - name: stg_procedures
+    columns:
+      - name: procedure_key
+        data_tests: [unique, not_null]
+
+  - name: stg_medication_administrations
+    columns:
+      - name: medication_administration_key
+        data_tests: [unique, not_null]
+
+  - name: stg_encounter_organizations
+    columns:
+      - name: encounter_key
+        data_tests: [unique, not_null]
+
+  # Python gate: "Silver rows with a NULL patient_key". Moved here from the old silver source.
+  - name: stg_encounters
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+
+  - name: stg_conditions
+    columns:
+      - name: patient_key
+        data_tests: [not_null]
+
+  - name: stg_observations
+    columns:
+      - name: patient_key
+        data_tests: [not_null]

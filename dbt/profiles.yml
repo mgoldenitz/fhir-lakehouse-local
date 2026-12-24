@@ -1,0 +1,12 @@
+# No secrets here. The DuckDB file lives in FHIR_DATA_DIR, outside the repo.
+# FHIR_DATA_DIR unset: falls back to ../data (the project data folder, as in common.py).
+# shortcut: ../data is relative to the folder dbt runs in, so run dbt from dbt/; set FHIR_DATA_DIR to run it from elsewhere.
+fhir_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('FHIR_DATA_DIR', '../data') }}/dbt/fhir_lakehouse.duckdb"
+      threads: 1
+      settings:
+        TimeZone: UTC  # same as common.connect()

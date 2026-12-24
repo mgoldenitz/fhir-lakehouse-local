@@ -1,0 +1,50 @@
+version: 2
+
+# Each test names the Python gate in legacy/03_gold_and_checks.py that it replaces.
+# not_null is paired with relationships because the Python ANTI JOIN also fails NULL keys.
+models:
+  - name: dim_patient
+    columns:
+      - name: patient_key
+        data_tests: [unique]  # "duplicate patient_key in dim_patient"
+
+  - name: fact_encounters
+    columns:
+      - name: encounter_key
+        data_tests: [unique]  # "duplicate encounter_key in fact_encounters"
+
+  - name: fact_lab_observations
+    columns:
+      - name: patient_key  # "lab rows whose patient is missing from dim_patient"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_key
+      - name: encounter_key  # "lab rows whose encounter is missing from fact_encounters"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_encounters')
+                field: encounter_key
+      - name: loinc_code
+        data_tests: [not_null]  # "lab rows missing a LOINC code"
+
+  - name: gold_readmission_30d
+    columns:
+      - name: index_encounter_key  # "readmission rows with no index encounter"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_encounters')
+                field: encounter_key
+      - name: readmit_is_planned
+        data_tests: [not_null]
+
+  - name: readmission_summary
+    columns:
+      - name: stage
+        data_tests: [unique, not_null]

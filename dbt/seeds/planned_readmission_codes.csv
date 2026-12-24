@@ -1,0 +1,5 @@
+code,code_system,rule,description
+703423002,http://snomed.info/sct,a1_procedure,Combined chemotherapy and radiation therapy
+1736854,http://www.nlm.nih.gov/research/umls/rxnorm,a1_medication,Cisplatin 50 MG Injection
+583214,http://www.nlm.nih.gov/research/umls/rxnorm,a1_medication,PACLitaxel 100 MG Injection
+424132000,http://snomed.info/sct,a1_reason,Non-small cell carcinoma of lung TNM stage 1

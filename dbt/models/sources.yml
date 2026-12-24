@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  # Bronze Parquet written by 01_bronze_ingest.py. Read only by the staging models.
+  - name: bronze
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('FHIR_DATA_DIR', '../data') }}/bronze/{name}/*.parquet')"
+    tables:
+      - name: fhir_resources
