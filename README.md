@@ -42,7 +42,7 @@ One unplanned readmission remains: a lung cancer stay followed 17 days later by 
 
 With the seed and the 15 models, a full build has 49 steps. All 49 pass. They also pass with a different `FHIR_HASH_SALT`, because the regression tests find their patients by Synthea id through the same key macro as the models.
 
-GitHub Actions runs `run_all.py` on every push ([dbt-build.yml](.github/workflows/dbt-build.yml)). It downloads the same Synthea sample that the numbers above come from, pinned to one commit of the Synthea sample repository and checked by SHA-256. Both regression-test patients are in that sample, so those two tests do a real check on every push. The last step prints `readmission_summary`.
+GitHub Actions runs `run_all.py` on every push ([dbt-build.yml](.github/workflows/dbt-build.yml)). It downloads the same Synthea sample that the numbers above come from, pinned to one commit of the Synthea sample repository and checked by SHA-256. Both regression-test patients are in that sample, so those two tests do a real check on every push. The last step compares the resource count and the three readmission results with the numbers in this README, and the run fails if any of them differ.
 
 ## Limits
 
@@ -73,15 +73,15 @@ You need Python on Windows 11. The project was tested with Python 3.14.7. Run th
    $env:FHIR_DATA_DIR = "C:\data\fhir-lakehouse-local"
    ```
 
-3. Create the folders and download the Synthea sample. The copy used for the numbers above was about 39 MB and expanded to 114 JSON files (about 500 MB): 112 patient bundles plus one hospital and one practitioner bundle.
+3. Create the folders and download the Synthea sample behind the numbers above. It is about 39 MB and expands to 114 JSON files (about 500 MB): 112 patient bundles plus one hospital and one practitioner bundle.
 
    ```powershell
    New-Item -ItemType Directory -Force "$env:FHIR_DATA_DIR\raw_fhir", "$env:FHIR_DATA_DIR\dbt" | Out-Null
-   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/synthetichealth/synthea-sample-data/main/downloads/latest/synthea_sample_data_fhir_latest.zip" -OutFile "$env:FHIR_DATA_DIR\synthea_fhir.zip"
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/synthetichealth/synthea-sample-data/88f0535658d12b64c49ae52c9831b1104c0f48bd/downloads/latest/synthea_sample_data_fhir_latest.zip" -OutFile "$env:FHIR_DATA_DIR\synthea_fhir.zip"
    Expand-Archive "$env:FHIR_DATA_DIR\synthea_fhir.zip" -DestinationPath "$env:FHIR_DATA_DIR\raw_fhir" -Force
    ```
 
-   Synthea regenerates this file, so a new download gives different counts. The download of 2026-12-23 has 118 patients and does not contain the two patients that the regression tests look for, so those two tests pass without checking anything.
+   The link points to one commit, because Synthea regenerates this file and newer versions give different counts. For the newest version, replace the commit hash in the link with `main`. The download of 2026-12-23 has 118 patients and does not contain the two patients that the regression tests look for, so those two tests pass without checking anything.
 
 4. Run the pipeline. `run_all.py` runs `01_bronze_ingest.py` and then `dbt build`, and stops at the first failure.
 

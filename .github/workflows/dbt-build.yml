@@ -39,10 +39,25 @@ jobs:
       - name: Run Bronze ingest and dbt build
         run: python run_all.py
 
-      - name: Show the readmission summary
+      # Only here, not in the dbt tests: other patient data correctly gives other numbers.
+      # After an intended rule change, update these numbers and README.md together.
+      - name: Compare the results with README.md
         run: |
-          python -c "
-          import os, duckdb
-          con = duckdb.connect(os.environ['FHIR_DATA_DIR'] + '/dbt/fhir_lakehouse.duckdb', read_only=True)
-          con.sql('SELECT * FROM readmission_summary ORDER BY stage_order').show()
-          "
+          python - <<'EOF'
+          import os, sys, duckdb
+          data = os.environ["FHIR_DATA_DIR"]
+          con = duckdb.connect(f"{data}/dbt/fhir_lakehouse.duckdb", read_only=True)
+          resources = con.execute(f"SELECT count(*) FROM read_parquet('{data}/bronze/fhir_resources/*.parquet')").fetchone()[0]
+          stages = con.execute("SELECT stage, readmitted::INT, stays, patients FROM readmission_summary ORDER BY stage_order").fetchall()
+          actual = [("Bronze resources", resources), *stages]
+          expected = [
+              ("Bronze resources", 161528),
+              # stage, readmitted, stays, patients
+              ("original", 14, 160, 48),
+              ("after transfer merge (rule b)", 10, 145, 48),
+              ("after planned rule (rule a1)", 1, 145, 48),
+          ]
+          print("expected:", *expected, "actual:", *actual, sep="\n  ")
+          if actual != expected:
+              sys.exit("The results differ from the numbers in README.md.")
+          EOF
