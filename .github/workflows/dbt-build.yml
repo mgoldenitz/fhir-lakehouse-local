@@ -1,0 +1,48 @@
+name: dbt build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FHIR_DATA_DIR: ${{ github.workspace }}/data
+      # The Synthea sample behind the numbers in README.md: 112 patients, 161,528 resources.
+      # Pinned to a commit because Synthea regenerates the "latest" file. Both regression-test patients are in it.
+      SYNTHEA_COMMIT: 88f0535658d12b64c49ae52c9831b1104c0f48bd
+      SYNTHEA_SHA256: 171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.7"
+          cache: pip
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Download the Synthea sample
+        run: |
+          mkdir -p "$FHIR_DATA_DIR/raw_fhir" "$FHIR_DATA_DIR/dbt"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/synthea_fhir.zip" \
+            "https://raw.githubusercontent.com/synthetichealth/synthea-sample-data/$SYNTHEA_COMMIT/downloads/latest/synthea_sample_data_fhir_latest.zip"
+          echo "$SYNTHEA_SHA256  $RUNNER_TEMP/synthea_fhir.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/synthea_fhir.zip" -d "$FHIR_DATA_DIR/raw_fhir"
+
+      - name: Run Bronze ingest and dbt build
+        run: python run_all.py
+
+      - name: Show the readmission summary
+        run: |
+          python -c "
+          import os, duckdb
+          con = duckdb.connect(os.environ['FHIR_DATA_DIR'] + '/dbt/fhir_lakehouse.duckdb', read_only=True)
+          con.sql('SELECT * FROM readmission_summary ORDER BY stage_order').show()
+          "

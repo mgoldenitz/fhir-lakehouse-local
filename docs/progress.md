@@ -26,6 +26,8 @@ Dates are Toronto time.
 
 2026-12-23: The two regression tests check nothing when their patient is not in the data, so run_all.py works on a new Synthea download. They still fail when the patient is present and the result is wrong.
 
+2026-12-24: GitHub Actions runs run_all.py on every push, on the pinned Synthea sample behind the README numbers (synthea-sample-data commit 88f0535).
+
 ## Next steps, in order
 
 1. Merge dbt-port into main, after review.

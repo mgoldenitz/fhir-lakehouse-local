@@ -42,6 +42,8 @@ One unplanned readmission remains: a lung cancer stay followed 17 days later by 
 
 With the seed and the 15 models, a full build has 49 steps. All 49 pass. They also pass with a different `FHIR_HASH_SALT`, because the regression tests find their patients by Synthea id through the same key macro as the models.
 
+GitHub Actions runs `run_all.py` on every push ([dbt-build.yml](.github/workflows/dbt-build.yml)). It downloads the same Synthea sample that the numbers above come from, pinned to one commit of the Synthea sample repository and checked by SHA-256. Both regression-test patients are in that sample, so those two tests do a real check on every push. The last step prints `readmission_summary`.
+
 ## Limits
 
 - The data is synthetic and covers 112 patients. This means the results show that the pipeline works, not anything about real hospitals.
@@ -123,6 +125,5 @@ The first version of this project built Silver and Gold in Python, with 10 quali
 
 ## Next steps
 
-- Run `dbt build` in GitHub Actions on each push.
 - Generate a larger Synthea population and run the same models on it.
 - Run the same dbt models on Databricks Free Edition.
