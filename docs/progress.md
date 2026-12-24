@@ -32,7 +32,8 @@ Dates are Toronto time.
 
 2026-12-24: The pipeline ran on 1,000 living Synthea patients. Rule a1 now also covers small cell lung cancer and acute myeloid leukemia, and rule a3 marks transplants as planned (see docs/decisions.md). The 112-patient results did not change.
 
+2026-12-24: The pipeline ran on 5,000 living Synthea patients: 65 of 7,415 stays (0.9%) after all the rules. See docs/larger-run.md.
+
 ## Next steps, in order
 
-1. Run the same models on 5,000 living Synthea patients.
-2. Run the same dbt models on Databricks Free Edition.
+1. Run the same dbt models on Databricks Free Edition.

@@ -32,6 +32,16 @@ The first version of rule a1 covered only non-small cell lung cancer, because th
 
 One unplanned readmission remains: a lung cancer stay followed 17 days later by a stay for a heart attack (acute non-ST elevation myocardial infarction). An acute reason such as this keeps a readmission unplanned, even for a patient in chemotherapy.
 
+## Larger run
+
+The same models also ran on 5,000 living patients from Synthea 4.0.0 (5,762 with the deceased, 6,880,858 FHIR resources, about 20 GB of JSON). This run used a cloud machine with 4 cores and 15 GB of memory, not the laptop. Bronze took 458 seconds and `dbt build` took 86 seconds. All 49 steps passed.
+
+- Original logic: 1,059 of 7,822 stays readmitted (13.5%).
+- After the transfer merge (rule b): 927 of 7,415 stays (12.5%).
+- After the planned-readmission rules (a1 and a3): 65 of 7,415 stays (0.9%).
+
+Of the 65, 27 are ward stays 1 to 29 days after heart surgery, which may be planned follow-up care. No code shows this, so they still count. [docs/larger-run.md](docs/larger-run.md) has the time and memory of each step, the stays that CMS would leave out, and the commands to repeat the run.
+
 ## Data quality
 
 `dbt build` runs 33 tests:
@@ -48,8 +58,8 @@ GitHub Actions runs `run_all.py` on every push ([dbt-build.yml](.github/workflow
 
 ## Limits
 
-- The data is synthetic and covers 112 patients. This means the results show that the pipeline works, not anything about real hospitals.
-- The final rate is 1 readmission in 145 stays. This has no statistical weight.
+- The data is synthetic, in the 112-patient sample and in the larger run. This means the results show that the pipeline works, not anything about real hospitals.
+- The final rate in the 112-patient sample is 1 readmission in 145 stays. This has no statistical weight.
 - Synthea has no discharge disposition, so the time gap is the only transfer signal. As such, a real readmission that starts less than 24 hours after discharge is merged into the index stay.
 - Rule b also joins 5 moves from a hospital to a skilled nursing facility. CMS does not treat these as hospital transfers and starts the 30 days at the hospital discharge. In this data the difference does not hide any readmission.
 - 12 of the 145 stays are skilled nursing facility stays that rule b did not join to a hospital stay. CMS would not count them as hospital stays. Without them, the result is 1 of 133 stays (0.8%).
@@ -117,7 +127,7 @@ A new salt changes every key, so use the same salt for every run you want to com
 - `run_all.py`: runs Bronze ingest and then `dbt build`.
 - `requirements.txt`: pinned Python packages.
 - `dbt/`: the dbt project. `models/staging` is Silver, `models/intermediate` holds the merged inpatient stays, `models/gold` is Gold, `tests` holds the custom and regression tests, `seeds` holds the planned-readmission codes, and `macros` holds the key and parsing macros.
-- `docs/`: decisions, known issues and progress notes.
+- `docs/`: decisions, known issues, progress notes and the larger run.
 - `legacy/`: the original Python Silver and Gold scripts.
 - `sample_output/`: Gold CSV files and the console output from a run of the original Python version.
 
@@ -127,5 +137,4 @@ The first version of this project built Silver and Gold in Python, with 10 quali
 
 ## Next steps
 
-- Generate a larger Synthea population and run the same models on it.
 - Run the same dbt models on Databricks Free Edition.
