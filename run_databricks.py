@@ -19,6 +19,8 @@ from common import BRONZE, DATA, ROOT, hash_salt
 CATALOG = "workspace"
 SCHEMA = "fhir_lakehouse"
 VOLUME = f"/Volumes/{CATALOG}/bronze/landing"
+# Larger tables are compared by row count only, so a big run does not download millions of rows.
+MAX_ROWS = 1_000_000
 # DuckDB and Databricks round exact ties differently (0.075 becomes 0.07 or 0.08).
 ROUNDED = {"length_of_stay_days", "days_to_next_admit"}
 
@@ -68,7 +70,7 @@ def load_bronze(cur):
 
 
 def compare(cur):
-    """Compare all tables with DuckDB, row by row in both directions. Returns True when they match."""
+    """Compare all tables with DuckDB, row by row in both directions (row counts above MAX_ROWS). True when they match."""
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
     path = (DATA / "dbt" / "fhir_lakehouse.duckdb").as_posix().replace("'", "''")
@@ -81,6 +83,13 @@ def compare(cur):
         "SELECT table_name FROM duckdb_tables() WHERE database_name = 'local' ORDER BY 1").fetchall()]
     same = True
     for table in tables:
+        local_rows = one_row(f"SELECT count(*) FROM local.main.{table}")[0]
+        if local_rows > MAX_ROWS:
+            cur.execute(f"SELECT count(*) FROM {CATALOG}.{SCHEMA}.{table}")
+            rows = cur.fetchall()[0][0]
+            print(f"{table}: {rows:,} rows, {abs(rows - local_rows)} more or fewer than DuckDB (count only)", flush=True)
+            same = same and rows == local_rows
+            continue
         columns = [(r[0], r[1]) for r in con.execute(f"DESCRIBE local.main.{table}").fetchall()]
         if table == "bronze_latest":  # the JSON is the uploaded text itself, so the keys are enough
             columns = [c for c in columns if c[0] != "j"]
