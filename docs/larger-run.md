@@ -32,7 +32,7 @@ All 49 steps of `dbt build` passed. The two regression tests checked nothing, be
 | After the transfer merge (rule b) | 927 | 7,415 | 12.5% |
 | After the planned rules (a1 and a3) | 65 | 7,415 | 0.9% |
 
-Rule a1 marked 857 readmissions as planned (464 for non-small cell and 393 for small cell lung cancer, from 62 patients), and rule a3 marked 5 kidney transplants. No unplanned readmission has a chemotherapy or transplant code.
+Rule a1 marked 857 readmissions as planned (464 for non-small cell and 393 for small cell lung cancer, from 61 patients), and rule a3 marked 5 kidney transplants. No unplanned readmission has a chemotherapy or transplant code.
 
 The 65 unplanned readmissions come from 60 patients. The largest group is 27 ward stays after bypass or heart valve surgery, 1 to 29 days after discharge. They may be planned follow-up care, but no code shows this, so they still count.
 
