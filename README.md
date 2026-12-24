@@ -2,6 +2,8 @@
 
 fhir-lakehouse-local is a local ELT pipeline that loads Synthea FHIR R4 patient data into DuckDB and models 30-day hospital readmissions with dbt. It runs on one Windows laptop with no database server or cloud account. The same dbt models also run on Databricks and give the same results. The test data is the Synthea sample of 112 patients (161,528 FHIR resources).
 
+![Pipeline, left to right: Synthea FHIR data, Bronze, then the same dbt Silver and Gold models on DuckDB and on Databricks, then a comparison of the tables](docs/figures/pipeline.svg)
+
 ## How it works
 
 The pipeline has three layers: Bronze, Silver and Gold.
@@ -23,6 +25,10 @@ The data never goes into git. It lives in the folder named by the `FHIR_DATA_DIR
 - Original logic: 14 of 160 stays readmitted (8.8%).
 - After the transfer merge (rule b): 10 of 145 stays (6.9%).
 - After the planned-readmission rules (a1 and a3): 1 of 145 stays (0.7%).
+
+![Three checks on the next hospital stay: less than 24 hours after discharge, within 30 days, and planned care](docs/figures/readmission-checks.svg)
+
+The diagram shows where the original 14 readmissions go: 4 are transfers, 9 are planned and 1 is counted.
 
 Rule b merges transfers. Synthea writes a move to another unit or facility as a new inpatient encounter, so the original logic counted some transfers as readmissions. Rule b joins inpatient encounters of one patient into one stay when the next one starts less than 24 hours after the previous one ends, or overlaps it. This joined 26 encounters into 11 stays, so the count fell from 160 to 145, and it removed 4 readmissions. In all 4, a hospital admission (one of them to thoracic surgery) was followed by an ICU stay and then a ward stay. The rule is adapted from the Centers for Medicare & Medicaid Services (CMS) hospital-wide readmission measure, which leaves out the earlier stays in a transfer chain and counts readmissions from the final discharge. CMS applies this to transfers between hospitals. Here, 5 of the 11 joined stays are moves inside one organization, 5 are transfers to a skilled nursing facility, and 1 is a move between two organizations.
 
@@ -153,7 +159,7 @@ A browser window opens for the sign-in, so no access token is needed. The Databr
 - `run_databricks.py`: runs the dbt models on Databricks and compares the tables with DuckDB.
 - `requirements.txt`: pinned Python packages. `requirements-databricks.txt` adds the Databricks adapter.
 - `dbt/`: the dbt project. `models/staging` is Silver, `models/intermediate` holds the merged inpatient stays, `models/gold` is Gold, `tests` holds the custom and regression tests, `seeds` holds the planned-readmission codes, and `macros` holds the key and parsing macros and the SQL that differs between DuckDB and Databricks.
-- `docs/`: decisions, known issues, progress notes and the larger run.
+- `docs/`: decisions, known issues, progress notes, the larger run and the README diagrams.
 - `legacy/`: the original Python Silver and Gold scripts.
 - `sample_output/`: Gold CSV files and the console output from a run of the original Python version.
 
