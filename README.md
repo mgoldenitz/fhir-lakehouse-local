@@ -14,6 +14,10 @@ The pipeline has three layers: Bronze, Silver and Gold.
 
 dbt (data build tool) runs the SQL models in dependency order and then runs the tests on each model. The dbt-duckdb adapter writes every model as a table in one DuckDB file. This is the default, and the Databricks run is optional.
 
+<img src="docs/figures/lineage.png" width="600" alt="Simplified dbt lineage, top to bottom: Bronze, the latest copy of each resource, staging tables for stays, patients and treatments, merged stays, the 30-day readmission table and its summary. A code list for planned care also feeds the readmission table.">
+
+The diagram shows the path to the readmission table, simplified from the dbt lineage graph. It leaves out `stg_patient_map`, three other Gold tables (`dim_patient`, `fact_encounters` and `fact_lab_observations`) and three direct links between tables.
+
 The data never goes into git. It lives in the folder named by the `FHIR_DATA_DIR` environment variable: the raw bundles in `raw_fhir`, Bronze in `bronze`, and the DuckDB file in `dbt\fhir_lakehouse.duckdb`. `.gitignore` also excludes every Parquet and DuckDB file.
 
 ## Readmission results
